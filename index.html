@@ -7905,15 +7905,31 @@ document.addEventListener('click', function (e) {
 </div>
 
 <script>
-/* Google Analytics 4 — privacy-first opt-in.
-   gtag.js is injected ONLY after the visitor accepts; declining loads nothing.
+/* Google Analytics 4 + HubSpot tracking — privacy-first opt-in.
+   Both trackers are injected ONLY after the visitor accepts; declining loads
+   nothing (§ 165 Abs. 3 TKG requires consent for non-essential cookies).
+   The contact form is unaffected: it submits via the HubSpot Forms API and
+   only picks up the hubspotutk cookie if the tracker happens to be loaded.
    The choice is remembered in localStorage. Adds custom scroll-depth events
    (25/50/75/100%) on top of GA4's automatic engagement-time + 90% scroll. */
 (function () {
   'use strict';
   var GA_ID = 'G-DNR6B6VW8Y';
+  var HS_SRC = '//js-eu1.hs-scripts.com/148629803.js';
   var KEY = 'saphira-analytics-consent';
   var banner = document.getElementById('consent-banner');
+
+  function loadHS() {
+    if (window.__hsLoaded) return;
+    window.__hsLoaded = true;
+    var s = document.createElement('script');
+    s.type = 'text/javascript';
+    s.id = 'hs-script-loader';
+    s.async = true;
+    s.defer = true;
+    s.src = HS_SRC;
+    document.body.appendChild(s);
+  }
 
   function loadGA() {
     if (window.__gaLoaded) return;
@@ -7941,9 +7957,6 @@ document.addEventListener('click', function (e) {
     }, { passive: true });
   }
 
-  /* HubSpot tracking runs unconditionally via the static loader tag at the end
-     of <body> (HubSpot's automated validation requires the tracker to fire on
-     load). Only Google Analytics below is gated behind the consent banner. */
   function hide() { banner.classList.remove('show'); }
   function store(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
 
@@ -7952,6 +7965,7 @@ document.addEventListener('click', function (e) {
 
   if (choice === 'granted') {
     loadGA();
+    loadHS();
   }
 
   if (choice !== 'granted' && choice !== 'denied') {
@@ -7970,7 +7984,7 @@ document.addEventListener('click', function (e) {
   }
 
   document.getElementById('consent-accept').addEventListener('click', function () {
-    store('granted'); hide(); loadGA();
+    store('granted'); hide(); loadGA(); loadHS();
   });
   document.getElementById('consent-decline').addEventListener('click', function () {
     store('denied'); hide();
@@ -8147,8 +8161,8 @@ document.addEventListener('click', function (e) {
   window.__drawMapDots = draw; // for verification
 })();
 </script>
-<!-- Start of HubSpot Embed Code -->
-<script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/148629803.js"></script>
-<!-- End of HubSpot Embed Code -->
+<!-- HubSpot tracking is consent-gated: the loader is injected by the consent
+     banner script above only after the visitor accepts (loadHS). The contact
+     form submits via the Forms API and does not depend on this tracker. -->
 </body>
 </html>
