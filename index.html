@@ -1914,6 +1914,8 @@
   @media (max-width: 900px) {
     #deployment { padding: 100px 20px; }
     .deploy-scroll { height: auto; }
+  /* English only: the Spanish dictionary still carries withdrawn claims */
+  .nav-lang { display: none; }
     .deploy-pin {
       position: static;
       min-height: auto;
@@ -3643,6 +3645,10 @@
     .consent-actions { width: 100%; }
     .consent-btn { flex: 1; }
   }
+  .uc-more { margin-top: 40px; text-align: center; }
+  /* Deployment animation plays on its own: no scroll-pinned track */
+  .deploy-scroll { height: auto; }
+  .deploy-pin { position: static; min-height: 0; padding-top: 48px; }
 </style>
 
 <!-- Product structured data for search engines (Organization schema already exists above; invisible to visitors) -->
@@ -3748,11 +3754,9 @@
     <div class="nav-name">SAPHIRA<span class="systems">SYSTEMS</span><span class="dot">.</span></div>
   </a>
   <ul class="nav-links">
-    <li><a href="#shift" data-i18n="nav.mission">Challenge</a></li>
-    <li><a href="#product" data-i18n="nav.core">Core</a></li>
+    <li><a href="/saphira-core">Saphira Core</a></li>
     <li><a href="#deployment" data-i18n="nav.deployment">Deployment</a></li>
     <li><a href="#applications" data-i18n="nav.applications">Applications</a></li>
-    <li><a href="#economics" data-i18n="nav.economics">Economics</a></li>
     <li><a href="#partnership" data-i18n="nav.partners">Partners</a></li>
     <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
   </ul>
@@ -3821,7 +3825,7 @@
 <div class="trust-strip" role="list" aria-label="Engineering and certifications">
   <span class="trust-badge" role="listitem">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-    <span data-i18n="badge.eu">Engineered &amp; Made in Europe</span>
+    <span>Engineered in Europe</span>
   </span>
   <span class="trust-badge" role="listitem">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
@@ -3879,14 +3883,6 @@
       </p>
     </div>
 
-    <div class="capability-grid reveal d2">
-      <div class="cap-cell"><h4 data-i18n="shift.cg1h" data-i18n-html>Fast first deployment</h4><p data-i18n="shift.cg1p" data-i18n-html>Operational within hours, not weeks. One-time setup &asymp;&nbsp;8&nbsp;h with 4 persons.</p></div>
-      <div class="cap-cell"><h4 data-i18n="shift.cg2h" data-i18n-html>Re-deployable in 25&nbsp;min</h4><p data-i18n="shift.cg2p" data-i18n-html>Once set up, the same unit relocates in 25&nbsp;minutes &mdash; fully automated.</p></div>
-      <div class="cap-cell"><h4 data-i18n="shift.cg3h" data-i18n-html>Automated operation</h4><p data-i18n="shift.cg3p" data-i18n-html>Remote control, app-based, wind-safe &ndash; no operator required.</p></div>
-      <div class="cap-cell"><h4 data-i18n="shift.cg4h" data-i18n-html>Hybrid-ready architecture</h4><p data-i18n="shift.cg4p" data-i18n-html>BESS and diesel integration standard.</p></div>
-      <div class="cap-cell"><h4 data-i18n="shift.cg5h" data-i18n-html>Strong economics</h4><p data-i18n="shift.cg5p" data-i18n-html>LCOE of USD 0.04&ndash;0.09 per kWh vs. 0.25&ndash;1.00 diesel.</p></div>
-      <div class="cap-cell"><h4 data-i18n="shift.cg6h" data-i18n-html>Engineered for tough environments</h4><p data-i18n="shift.cg6p" data-i18n-html>&ndash;30 &deg;C to +70 &deg;C, 89 km/h wind resistance.</p></div>
-    </div>
   </div>
 </section>
 
@@ -3963,30 +3959,6 @@
         </div>
       </div>
 
-      <!-- Engineering details band — same surface, continues the spec language -->
-      <div class="product-band detail-band reveal d4">
-        <div class="surface-tile detail-tile">
-          <div class="st-label" data-i18n="product.dl1">Deployment area</div>
-          <div class="st-value">130 &times; 6.1<span class="unit">m</span></div>
-          <div class="st-desc" data-i18n="product.dd1" data-i18n-html>&asymp;&nbsp;800&nbsp;m&sup2; footprint</div>
-        </div>
-        <div class="surface-tile detail-tile">
-          <div class="st-label" data-i18n="product.dl2">Drive system</div>
-          <div class="st-value" data-i18n="product.dv1" data-i18n-html>Motor-driven<span class="unit">chain</span></div>
-          <div class="st-desc" data-i18n="product.dd2" data-i18n-html>Remote / panel / app control</div>
-        </div>
-        <div class="surface-tile detail-tile">
-          <div class="st-label" data-i18n="product.dl3">Operating range</div>
-          <div class="st-value">&minus;30 → +70<span class="unit">°C</span></div>
-          <div class="st-desc" data-i18n="product.dd3" data-i18n-html>Arctic to desert climates</div>
-        </div>
-        <div class="surface-tile detail-tile">
-          <div class="st-label" data-i18n="product.dl4">Hybrid integration</div>
-          <div class="st-value" data-i18n="product.dv2" data-i18n-html>Battery / Diesel<span class="unit">/ Grid Ready</span></div>
-          <div class="st-desc" data-i18n="product.dd4" data-i18n-html>Plug into any energy mix</div>
-        </div>
-      </div>
-
       <!-- Compliance band — same surface as render, no gap, no eyebrow -->
       <div class="product-band cert-band reveal d5">
         <div class="surface-tile cert-tile">
@@ -4002,262 +3974,19 @@
           <div class="st-label" data-i18n="product.cb3">Container Safety</div>
         </div>
         <div class="surface-tile cert-tile">
-          <div class="st-code">89&nbsp;km/h</div>
-          <div class="st-label" data-i18n="product.cb4" data-i18n-html>Wind resistance &middot; Bft&nbsp;9</div>
+          <div class="st-code">Auto</div>
+          <div class="st-label">Wind-sensor retraction</div>
         </div>
       </div>
 
      </div><!-- /.product-surface -->
     </div>
 
-    <div class="product-pillars product-pillars-single reveal">
-      <div class="product-pillar">
-        <div class="pp-tag" data-i18n="product.ppTag">Operations</div>
-        <h3 data-i18n="product.ppH">Smart Automation</h3>
-        <p class="pp-lead" data-i18n="product.ppLead" data-i18n-html>Saphira Core operates with minimal crew. Once deployed, the system runs, monitors and protects itself &mdash; even in extreme weather.</p>
-        <ul class="pp-list">
-          <li data-i18n="product.li1">Remote control via handheld panel</li>
-          <li data-i18n="product.li2">App-controlled deploy &amp; retract</li>
-          <li data-i18n="product.li3">Wind sensor with auto-retract threshold</li>
-          <li data-i18n="product.li4">End-position automation &mdash; precision stop</li>
-          <li data-i18n="product.li5">2&ndash;4 persons required for full deployment</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- ── Interactive energy-flow diagram (merges the former Hybrid-Ready Architecture pillar) ── -->
-    <div class="energy-flow reveal" id="energy-flow">
-      <div class="ef-head">
-        <div class="ef-tag" data-i18n="product.efTag" data-i18n-html>Hybrid architecture &nbsp;·&nbsp; Plug into any energy mix</div>
-        <h3 class="ef-title" data-i18n="product.efTitle" data-i18n-html>Every source. <span class="accent">One platform.</span></h3>
-        <p class="ef-sub" data-i18n="product.efSub" data-i18n-html>One platform, multiple energy mixes. The Saphira&nbsp;EMS orchestrates solar, storage, diesel and grid &mdash; in real time. <span class="kbd">Click</span> any source to toggle it: when generation exceeds load, the BESS&nbsp;charges and surplus can be exported to grid; when the load exceeds generation, the BESS&nbsp;discharges or grid is imported. Diesel runs only as backup.</p>
-        <div class="ef-capabilities" aria-label="Hybrid capabilities">
-          <span class="ef-cap" data-i18n="product.cap1">BESS-ready</span>
-          <span class="ef-cap" data-i18n="product.cap2">Parallel diesel</span>
-          <span class="ef-cap" data-i18n="product.cap3">Grid-forming &amp; grid-following</span>
-          <span class="ef-cap" data-i18n="product.cap4">Microgrid integration</span>
-          <span class="ef-cap" data-i18n="product.cap5">Modular &amp; scalable</span>
-        </div>
-      </div>
-
-      <div class="ef-stage">
-        <svg class="ef-svg" id="ef-svg" viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive energy flow diagram showing how solar, battery storage, diesel and grid connect through the EMS to the site load.">
-
-          <defs>
-            <!-- Filled arrow (power flow, yellow) -->
-            <marker id="ef-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-              <path d="M0,1 L9,5 L0,9 Z" fill="#f2c63d"/>
-            </marker>
-            <!-- Dim arrow for static base lines -->
-            <marker id="ef-arr-dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-              <path d="M0,1 L9,5 L0,9 Z" fill="rgba(242, 198, 61, 0.55)"/>
-            </marker>
-            <!-- Blue arrow for charge / export direction -->
-            <marker id="ef-arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-              <path d="M0,1 L9,5 L0,9 Z" fill="#5BD0FF"/>
-            </marker>
-            <!-- Control signal arrow -->
-            <marker id="ef-ctl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
-              <path d="M0,2 L8,5 L0,8 Z" fill="rgba(242, 198, 61, 0.75)"/>
-            </marker>
-          </defs>
-
-          <!-- ── Static base lines ── -->
-          <g class="ef-static">
-            <!-- Source → bus (one-way: solar, diesel) -->
-            <line class="ef-line" x1="132" y1="80"  x2="290" y2="80"  marker-end="url(#ef-arr-dim)"/>
-            <!-- Bidirectional: BESS, Grid (arrows both ends) -->
-            <line class="ef-line" x1="132" y1="175" x2="290" y2="175" marker-end="url(#ef-arr-dim)" marker-start="url(#ef-arr-dim)"/>
-            <line class="ef-line" x1="132" y1="270" x2="290" y2="270" marker-end="url(#ef-arr-dim)"/>
-            <line class="ef-line" x1="132" y1="365" x2="290" y2="365" marker-end="url(#ef-arr-dim)" marker-start="url(#ef-arr-dim)"/>
-            <!-- Vertical bus -->
-            <line class="ef-line" x1="290" y1="78"  x2="290" y2="367"/>
-            <!-- Bus → Hub -->
-            <line class="ef-line" x1="290" y1="222" x2="478" y2="222" marker-end="url(#ef-arr-dim)"/>
-            <!-- Hub → Load -->
-            <line class="ef-line" x1="562" y1="222" x2="720" y2="222" marker-end="url(#ef-arr-dim)"/>
-            <!-- EMS ↔ Hub (control, dashed, bidirectional) -->
-            <line class="ef-control" x1="520" y1="116" x2="520" y2="182" marker-end="url(#ef-ctl)" marker-start="url(#ef-ctl)"/>
-          </g>
-
-          <!-- ── Animated flow lines (over base) ── -->
-          <line class="ef-flow" data-flow="solar"  x1="132" y1="80"  x2="290" y2="80"/>
-          <line class="ef-flow"     data-flow="bess"   x1="132" y1="175" x2="290" y2="175"/>
-          <line class="ef-flow off" data-flow="diesel" x1="132" y1="270" x2="290" y2="270"/>
-          <line class="ef-flow off" data-flow="grid"   x1="132" y1="365" x2="290" y2="365"/>
-          <line class="ef-flow ef-flow-trunk" data-flow="trunk-in"  x1="290" y1="222" x2="478" y2="222"/>
-          <line class="ef-flow ef-flow-trunk" data-flow="trunk-out" x1="562" y1="222" x2="720" y2="222"/>
-          <!-- EMS control pulse (both directions) -->
-          <line class="ef-control-pulse" x1="520" y1="116" x2="520" y2="182"/>
-          <line class="ef-control-pulse reverse" x1="520" y1="116" x2="520" y2="182" style="animation-delay:-1.2s; opacity:0.45;"/>
-
-          <!-- ── Bus collection dots ── -->
-          <circle class="ef-bus-dot"     data-dot="solar"  cx="290" cy="80"  r="3.6"/>
-          <circle class="ef-bus-dot"     data-dot="bess"   cx="290" cy="175" r="3.6"/>
-          <circle class="ef-bus-dot off" data-dot="diesel" cx="290" cy="270" r="3.6"/>
-          <circle class="ef-bus-dot off" data-dot="grid"   cx="290" cy="365" r="3.6"/>
-
-          <!-- ── Source 1: SOLAR PV ── -->
-          <g class="ef-source" data-source="solar" data-power="134">
-            <polygon class="src-diamond" points="100,48 132,80 100,112 68,80"/>
-            <g class="src-glyph" transform="translate(100 80)">
-              <circle r="5.5" stroke-width="0"/>
-              <g stroke-width="1.5" fill="none">
-                <line x1="0"  y1="-12" x2="0"  y2="-9"/>
-                <line x1="0"  y1="9"   x2="0"  y2="12"/>
-                <line x1="-12" y1="0"  x2="-9" y2="0"/>
-                <line x1="9"  y1="0"   x2="12" y2="0"/>
-                <line x1="-8.4" y1="-8.4" x2="-6.4" y2="-6.4"/>
-                <line x1="8.4"  y1="-8.4" x2="6.4"  y2="-6.4"/>
-                <line x1="-8.4" y1="8.4"  x2="-6.4" y2="6.4"/>
-                <line x1="8.4"  y1="8.4"  x2="6.4"  y2="6.4"/>
-              </g>
-            </g>
-            <text class="src-label" x="152" y="76">SOLAR PV</text>
-            <text class="src-meta"  x="152" y="92">134 kWp · primary</text>
-          </g>
-
-          <!-- ── Source 2: BESS ── -->
-          <g class="ef-source" data-source="bess">
-            <polygon class="src-diamond" points="100,143 132,175 100,207 68,175"/>
-            <g class="src-glyph" transform="translate(100 175)">
-              <rect x="-9" y="-7" width="16" height="14" rx="1.5" fill="none" stroke-width="1.6"/>
-              <rect x="7" y="-3.5" width="2.5" height="7" fill-opacity="1"/>
-              <line x1="-5" y1="0" x2="3" y2="0" stroke-width="1.4"/>
-              <line x1="-1" y1="-3" x2="-1" y2="3" stroke-width="1.4"/>
-            </g>
-            <text class="src-label" x="152" y="171">BESS <tspan class="src-bi" dx="6">↔</tspan></text>
-            <text class="src-meta"  x="152" y="187">Battery storage · bidirectional</text>
-          </g>
-
-          <!-- ── Source 3: DIESEL ── -->
-          <g class="ef-source off" data-source="diesel">
-            <polygon class="src-diamond" points="100,238 132,270 100,302 68,270"/>
-            <g class="src-glyph" transform="translate(100 270)">
-              <circle r="9" fill="none" stroke-width="1.5"/>
-              <circle r="3.5" stroke-width="0"/>
-              <g stroke-width="1.4" stroke-linecap="round">
-                <line x1="0" y1="-12" x2="0" y2="-9.5"/>
-                <line x1="0" y1="9.5" x2="0" y2="12"/>
-                <line x1="-12" y1="0" x2="-9.5" y2="0"/>
-                <line x1="9.5" y1="0" x2="12" y2="0"/>
-              </g>
-            </g>
-            <text class="src-label" x="152" y="266">DIESEL GENSET</text>
-            <text class="src-meta"  x="152" y="282">Backup generator</text>
-          </g>
-
-          <!-- ── Source 4: GRID ── -->
-          <g class="ef-source off" data-source="grid">
-            <polygon class="src-diamond" points="100,333 132,365 100,397 68,365"/>
-            <g class="src-glyph" transform="translate(100 365)">
-              <polygon points="-8,8 -3,-9 3,-9 8,8" fill="none" stroke-width="1.5"/>
-              <line x1="-6" y1="2"  x2="6"  y2="2"  stroke-width="1.4"/>
-              <line x1="-5" y1="-3" x2="5"  y2="-3" stroke-width="1.4"/>
-              <line x1="-3.5" y1="-9" x2="-2" y2="8" stroke-width="1.2"/>
-              <line x1="3.5"  y1="-9" x2="2"  y2="8" stroke-width="1.2"/>
-            </g>
-            <text class="src-label" x="152" y="361">GRID <tspan class="src-bi" dx="6">↔</tspan></text>
-            <text class="src-meta"  x="152" y="377">Utility grid · when available</text>
-          </g>
-
-          <!-- ── EMS Card (top center) ── -->
-          <g class="ef-ems">
-            <rect class="ems-bg" x="408" y="34" width="224" height="80" rx="6" ry="6"/>
-            <g class="ems-glyph" transform="translate(424 90)">
-              <rect x="0"  y="-11" width="3" height="13"/>
-              <rect x="6"  y="-17" width="3" height="19"/>
-              <rect x="12" y="-8"  width="3" height="10"/>
-              <rect x="18" y="-14" width="3" height="16"/>
-            </g>
-            <text class="ems-label" x="455" y="68">EMS</text>
-            <text class="ems-sub"   x="455" y="86">Energy Management</text>
-            <text class="ems-sub"   x="455" y="99">System &nbsp;·&nbsp; orchestrates flow</text>
-          </g>
-
-          <!-- ── Energy Hub (center diamond) ── -->
-          <g class="ef-hub">
-            <polygon class="hub-diamond" points="520,180 562,222 520,264 478,222"/>
-            <g class="hub-glyph" transform="translate(520 222)">
-              <circle cx="0" cy="0" r="2.4"/>
-              <circle cx="-11" cy="-11" r="2.2"/>
-              <circle cx="11" cy="-11" r="2.2"/>
-              <circle cx="-11" cy="11" r="2.2"/>
-              <circle cx="11" cy="11" r="2.2"/>
-              <line x1="0" y1="0" x2="-11" y2="-11"/>
-              <line x1="0" y1="0" x2="11"  y2="-11"/>
-              <line x1="0" y1="0" x2="-11" y2="11"/>
-              <line x1="0" y1="0" x2="11"  y2="11"/>
-            </g>
-            <text class="hub-label" x="520" y="294" text-anchor="middle">ENERGY HUB</text>
-            <text class="hub-meta"  x="520" y="310" text-anchor="middle">Hybrid bus</text>
-          </g>
-
-          <!-- ── Load Card (right) ── -->
-          <g class="ef-load">
-            <rect class="load-bg" x="720" y="186" width="170" height="72" rx="6" ry="6"/>
-            <g class="load-glyph" transform="translate(736 222)">
-              <rect x="-1" y="-15" width="28" height="30" rx="1"/>
-              <line x1="2" y1="-10" x2="24" y2="-10"/>
-              <line x1="2" y1="-5"  x2="24" y2="-5"/>
-              <line x1="2" y1="0"   x2="24" y2="0"/>
-              <line x1="2" y1="5"   x2="24" y2="5"/>
-              <line x1="2" y1="10"  x2="24" y2="10"/>
-              <circle class="led" cx="22" cy="-10" r="1.1"/>
-              <circle class="led" cx="22" cy="-5"  r="1.1"/>
-              <circle class="led" cx="22" cy="0"   r="1.1"/>
-            </g>
-            <text class="load-label" x="780" y="216">LOAD</text>
-            <text class="load-sub"   x="780" y="234">Site load &nbsp;·&nbsp; demand</text>
-            <text class="load-demand" x="780" y="276" data-load-text>≈ low demand</text>
-          </g>
-
-        </svg>
-      </div>
-
-      <div class="ef-balance" aria-live="polite">
-        <span class="ef-balance-label">Power balance</span>
-        <span class="ef-balance-eq" data-balance>134 kW PV → 60 kW load + 74 kW into BESS</span>
-      </div>
-
-      <div class="ef-legend">
-        <span class="ef-stat"><strong data-counter>2</strong>/ 4 sources active</span>
-        <span class="ef-pill" data-i18n="product.lgSupplying" data-i18n-html><span class="swatch"></span>Supplying</span>
-        <span class="ef-pill" data-i18n="product.lgCharging" data-i18n-html><span class="swatch blue"></span>Charging / Exporting</span>
-        <span class="ef-pill" data-i18n="product.lgOff" data-i18n-html><span class="swatch off"></span>Off</span>
-        <span class="ef-status" data-status>Solar surplus · BESS charging · Off-grid</span>
-        <button class="ef-reset" type="button" data-reset data-i18n="product.lgReset">Reset</button>
-      </div>
-
-      <div class="ef-scenarios" role="tablist" aria-label="Energy-flow scenarios">
-        <span class="ef-sc-label" data-i18n="product.scLabel">Scenarios</span>
-        <button class="ef-sc-btn active" type="button" data-scenario="day-surplus">
-          <span class="sc-title" data-i18n="product.sct1">Day &middot; Surplus</span>
-          <span class="sc-desc" data-i18n="product.scd1">Solar &gt; load &mdash; BESS charges</span>
-        </button>
-        <button class="ef-sc-btn" type="button" data-scenario="day-deficit">
-          <span class="sc-title" data-i18n="product.sct2">Day &middot; High load</span>
-          <span class="sc-desc" data-i18n="product.scd2">Solar + BESS discharge together</span>
-        </button>
-        <button class="ef-sc-btn" type="button" data-scenario="night">
-          <span class="sc-title" data-i18n="product.sct3">Night &middot; Battery</span>
-          <span class="sc-desc" data-i18n="product.scd3">No sun &mdash; BESS powers the site</span>
-        </button>
-        <button class="ef-sc-btn" type="button" data-scenario="backup">
-          <span class="sc-title" data-i18n="product.sct4">Diesel backup</span>
-          <span class="sc-desc" data-i18n="product.scd4">Solar offline, BESS depleted</span>
-        </button>
-        <button class="ef-sc-btn" type="button" data-scenario="grid-export">
-          <span class="sc-title" data-i18n="product.sct5">Grid &middot; Feed-in</span>
-          <span class="sc-desc" data-i18n="product.scd5">Surplus exports to grid</span>
-        </button>
-        <button class="ef-sc-btn" type="button" data-scenario="grid-import">
-          <span class="sc-title" data-i18n="product.sct6">Grid &middot; Import</span>
-          <span class="sc-desc" data-i18n="product.scd6">No local supply &mdash; grid feeds load</span>
-        </button>
-      </div>
-
-      <p class="ef-disclaimer" data-i18n="product.efDisc" data-i18n-html>Diagram and scenarios shown for illustrative purposes only. Actual power values, ramp times and behaviour depend on site conditions, load profile, BESS&nbsp;sizing and EMS configuration.</p>
+    <div class="uc-more reveal">
+      <a class="faq-aside-cta" href="/saphira-core">
+        Full specification, hybrid operation and yield map
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 4l5 4-5 4"/></svg>
+      </a>
     </div>
   </div>
 </section>
@@ -4270,11 +3999,11 @@
       <div class="container">
         <div class="deploy-header reveal">
           <div class="label label-with-line" data-i18n="deploy.label">From transport to power</div>
-          <h2 data-i18n="deploy.h2" data-i18n-html>One-time setup. <span class="accent">Re-deployable in 25 min.</span></h2>
+          <h2>One-time setup. <span class="accent">Extends and retracts in 25&nbsp;min.</span></h2>
         </div>
 
         <div class="deploy-stage reveal d1">
-          <canvas class="deploy-canvas" id="deploy-canvas"></canvas>
+          <canvas class="deploy-canvas" id="deploy-canvas" data-autoplay></canvas>
           <div class="deploy-progress" aria-hidden="true"><div class="deploy-progress-fill"></div></div>
         </div>
 
@@ -4305,13 +4034,13 @@
 
           <div class="deploy-phase phase-2">
             <div class="phase-header">
-              <div class="phase-tag" data-i18n="deploy.p2tag">Phase 02 — Deploy / Re-deploy</div>
-              <div class="phase-summary" data-i18n="deploy.p2sum">~25 min · automated · repeatable</div>
+              <div class="phase-tag">Phase 02 — Extend / retract</div>
+              <div class="phase-summary">~25 min · automated · same site</div>
             </div>
             <div class="phase-steps">
               <button class="deploy-step" data-step="3">
                 <div class="step-num">STEP / 04</div>
-                <div class="step-title" data-i18n="deploy.s4t">Automated deployment</div>
+                <div class="step-title">Automated extension</div>
                 <div class="step-meta" data-i18n="deploy.s4m" data-i18n-html>~25 min · no operator required</div>
               </button>
               <button class="deploy-step" data-step="4">
@@ -4326,41 +4055,6 @@
     </div>
   </div>
 
-  <!-- Direct comparison vs. traditional PV — closes the deployment chapter -->
-  <div class="container">
-    <div class="pv-compare reveal">
-      <div class="pv-compare-header">
-        <div class="label label-with-line" data-i18n="deploy.cmpLabel">Direct comparison</div>
-        <h3 data-i18n="deploy.cmpH3" data-i18n-html>Saphira Core <span class="accent">vs.</span> conventional solar</h3>
-      </div>
-      <div class="pv-compare-table">
-        <div class="pvc-row pvc-head">
-          <div class="pvc-col trad" data-i18n="deploy.r0a">Traditional PV</div>
-          <div class="pvc-col saph">SAPHIRA CORE</div>
-        </div>
-        <div class="pvc-row">
-          <div class="pvc-col trad" data-i18n="deploy.r1a">Months to deploy</div>
-          <div class="pvc-col saph" data-i18n="deploy.r1b" data-i18n-html>&lt;1&nbsp;day</div>
-        </div>
-        <div class="pvc-row">
-          <div class="pvc-col trad" data-i18n="deploy.r2a">Fixed location</div>
-          <div class="pvc-col saph" data-i18n="deploy.r2b">Redeployable</div>
-        </div>
-        <div class="pvc-row">
-          <div class="pvc-col trad" data-i18n="deploy.r3a">Civil works required</div>
-          <div class="pvc-col saph" data-i18n="deploy.r3b">Minimal</div>
-        </div>
-        <div class="pvc-row">
-          <div class="pvc-col trad" data-i18n="deploy.r4a">Difficult to relocate</div>
-          <div class="pvc-col saph" data-i18n="deploy.r4b">Fully relocatable</div>
-        </div>
-        <div class="pvc-row">
-          <div class="pvc-col trad" data-i18n="deploy.r5a" data-i18n-html>Grid dependent</div>
-          <div class="pvc-col saph" data-i18n="deploy.r5b" data-i18n-html>Off-grid capable</div>
-        </div>
-      </div>
-    </div>
-  </div>
 </section>
 
 <!-- ═══════ APPLICATIONS ═══════ -->
@@ -4382,7 +4076,7 @@
         </svg></div>
         <div class="app-name" data-i18n="apps.c1.name" data-i18n-html>Mining &amp; exploration</div>
         <div class="app-statement" data-i18n="apps.c1.stmt">Replace diesel at remote sites — reduce cost and fuel logistics.</div>
-        <p class="app-desc" data-i18n="apps.c1.desc" data-i18n-html>Continuous off-grid power for extraction sites at the resource frontier. Reduce diesel cost by up to 80%. Eliminate fuel logistics.</p>
+        <p class="app-desc">Continuous off-grid power for extraction sites at the resource frontier. Fewer fuel deliveries, and a plant that moves with the operation.</p>
       </div>
       <div class="app-meta"><span>SECTOR / 01</span></div>
     </div>
@@ -4466,131 +4160,22 @@
   </div>
 </section>
 
-<!-- ═══════ MAP ═══════ -->
-<section id="map-section">
-  <div class="section-num" data-i18n="map.num" data-i18n-html><span>/06</span> &nbsp;&nbsp; GLOBAL SOLAR YIELD</div>
-  <div class="container">
-    <div class="map-header reveal">
-      <div class="label label-with-line" data-i18n="map.label">Mobile solar follows the sun</div>
-      <h2 data-i18n="map.h2" data-i18n-html>Designed for <span class="accent">remote, high-growth and high-yield</span> energy markets worldwide.</h2>
-    </div>
-
-    <div class="map-wrap reveal d1">
-      <canvas class="map-dots-canvas" id="map-dots-canvas" aria-hidden="true"></canvas>
-      <svg class="map-svg" id="world-map" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet">
-        <defs>
-          <pattern id="dotGrid" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
-            <circle cx="7" cy="7" r="0" fill="transparent"/>
-          </pattern>
-        </defs>
-        <rect x="0" y="0" width="1000" height="500" fill="url(#dotGrid)"/>
-          <!-- static dot grid rendered on #map-dots-canvas (perf) -->
-
-        <g id="arcs"></g>
-        <g id="markers"></g>
-      </svg>
-      <div class="map-legend">
-        <div class="legend-item"><span class="legend-dot"></span> <span data-i18n="map.legend">Annual specific yield (kWh / kWp / yr)</span></div>
-      </div>
-      <div class="map-tooltip" id="map-tooltip">
-        <div class="t-name"></div>
-        <div class="t-data"></div>
-        <div class="t-yield"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ═══════ ECONOMICS ═══════ -->
 <section id="economics">
-  <div class="section-num" data-i18n="econ.num" data-i18n-html><span>/07</span> &nbsp;&nbsp; ECONOMICS</div>
+  <div class="section-num"><span>/06</span> &nbsp;&nbsp; ECONOMICS</div>
   <div class="container">
     <div class="econ-header reveal">
-      <div class="label label-with-line" data-i18n="econ.label">Compelling unit economics</div>
-      <h2 data-i18n="econ.h2" data-i18n-html>Economically <span class="accent">superior</span> to diesel.</h2>
+      <div class="label label-with-line">Economics</div>
+      <h2>What it costs to run depends on <span class="accent">your site.</span></h2>
     </div>
-
-    <div class="compare reveal d1">
-      <div class="compare-col diesel">
-        <div class="col-label" data-i18n="econ.colA">Status Quo</div>
-        <div class="col-name" data-i18n="econ.colAn">Diesel Generation</div>
-        <div class="compare-row"><div class="metric" data-i18n="econ.mLcoe">LCOE</div><div class="value">$0.25&ndash;1.00 <span style="font-size:12px;color:var(--text-faint);font-weight:400;">/kWh</span></div></div>
-        <div class="compare-row"><div class="metric" data-i18n="econ.mDiesel">Annual diesel</div><div class="value">~50k <span style="font-size:12px;color:var(--text-faint);font-weight:400;">L</span></div></div>
-        <div class="compare-row"><div class="metric" data-i18n="econ.mCo2e">CO₂ emissions</div><div class="value">~150 <span style="font-size:12px;color:var(--text-faint);font-weight:400;">t / yr</span></div></div>
-        <div class="compare-row"><div class="metric" data-i18n="econ.mLog">Logistics tail</div><div class="value" data-i18n="econ.vConst">CONSTANT</div></div>
-        <div class="compare-row"><div class="metric" data-i18n="econ.mSig">Site signature</div><div class="value" data-i18n="econ.vLoud">Loud · Hot</div></div>
-      </div>
-      <div class="compare-col saphira">
-        <div class="col-label">Saphira Core</div>
-        <div class="col-name" data-i18n="econ.colBn">Deployable Solar</div>
-        <div class="compare-row"><div class="metric" data-i18n="econ.mLcoe">LCOE</div><div class="value">$0.04&ndash;0.09 <span style="font-size:12px;color:var(--text-dim);font-weight:400;">/kWh</span></div></div>
-        <div class="compare-row"><div class="metric" data-i18n="econ.mEnergy">Annual energy</div><div class="value">up to 200 <span style="font-size:12px;color:var(--text-dim);font-weight:400;">MWh*</span></div></div>
-        <div class="compare-row"><div class="metric" data-i18n="econ.mCo2a">CO₂ avoided</div><div class="value">~150 <span style="font-size:12px;color:var(--text-dim);font-weight:400;">t / yr</span></div></div>
-        <div class="compare-row"><div class="metric" data-i18n="econ.mLog">Logistics tail</div><div class="value" data-i18n="econ.vNone">NONE</div></div>
-        <div class="compare-row"><div class="metric" data-i18n="econ.mSig">Site signature</div><div class="value" data-i18n="econ.vSilent">Silent · Cool</div></div>
-      </div>
-    </div>
-
-    <p class="compare-footnote reveal" data-i18n="econ.footnote" style="margin-top:16px;font-size:11px;color:var(--text-faint);letter-spacing:0.04em;">*Annual energy yield depending on solar radiation and location.</p>
-
-    <div class="savings-bar reveal d2">
+    <div class="shift-narrative reveal d1">
+      <p class="body-text">The comparison that decides it is the all-in cost of generating a kWh at your site &mdash; trucking, storage, maintenance and losses included &mdash; not the price of a litre at the pump. Those two numbers are far apart, and which one you use changes the answer completely.</p>
       <div>
-        <div class="savings-num">80<span class="pct">%</span></div>
-        <div class="savings-label" data-i18n="econ.savLabel1">Diesel cost reduction</div>
-      </div>
-      <div class="savings-text">
-        <h4 data-i18n="econ.savH4">Payback in 2–4 years. Reliable for 25.</h4>
-        <p data-i18n="econ.savP">Saphira Core pays back its capital cost in 2–4 years at typical remote-mining and off-grid sites. The remaining 20+ years deliver near-zero marginal energy cost — and zero exposure to diesel price volatility, supply chain risk, or geopolitical disruption.</p>
-      </div>
-      <div>
-        <div class="savings-num">2&ndash;4<span class="pct">YR</span></div>
-        <div class="savings-label" data-i18n="econ.savLabel2">Typical payback</div>
-      </div>
-    </div>
-
-    <div class="impact-header reveal d2">
-      <div class="label label-with-line" data-i18n="econ.impLabel">Environmental impact</div>
-      <h3 data-i18n="econ.impH3" data-i18n-html>Per unit, per year &mdash; <span class="accent">in tangible terms</span>.</h3>
-    </div>
-
-    <div class="impact-row reveal d3">
-      <div class="impact-cell">
-        <div class="impact-prefix" data-i18n="econ.impPrefix">Approx.</div>
-        <div class="impact-num">~50,000<span class="impact-unit">L</span></div>
-        <div class="impact-label" data-i18n="econ.impL1">Diesel saved annually</div>
-        <div class="impact-equiv">
-          <div class="impact-equiv-row">
-            <span class="iv-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17H3V8h11l3 4h4v5h-2"/><path d="M9 17h6"/></svg>
-            </span>
-            <span class="iv-text" data-i18n="econ.iv1">~6&nbsp;tanker truck deliveries avoided</span>
-          </div>
-          <div class="impact-equiv-row">
-            <span class="iv-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14"/><path d="M5 17V8a2 2 0 012-2h10a2 2 0 012 2v9"/><path d="M9 6V4h6v2"/><circle cx="8" cy="17" r="1.5"/><circle cx="16" cy="17" r="1.5"/></svg>
-            </span>
-            <span class="iv-text" data-i18n="econ.iv2">~1,300 car fuel-tank fillings</span>
-          </div>
-        </div>
-      </div>
-      <div class="impact-cell">
-        <div class="impact-prefix" data-i18n="econ.impPrefix">Approx.</div>
-        <div class="impact-num">~150<span class="impact-unit">t&nbsp;CO&#8322;</span></div>
-        <div class="impact-label" data-i18n="econ.impL2" data-i18n-html>CO&#8322; avoided annually</div>
-        <div class="impact-equiv">
-          <div class="impact-equiv-row">
-            <span class="iv-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18h14"/><path d="M6 18l1-3h10l1 3"/><path d="M8 15V9a2 2 0 012-2h4a2 2 0 012 2v6"/><circle cx="8.5" cy="18" r="1.5"/><circle cx="15.5" cy="18" r="1.5"/></svg>
-            </span>
-            <span class="iv-text" data-i18n="econ.iv3">~55 passenger cars off the road for a year</span>
-          </div>
-          <div class="impact-equiv-row">
-            <span class="iv-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7"/><path d="M8 14a4 4 0 11-3-7 4 4 0 016-3 4 4 0 016 3 4 4 0 11-3 7H8z"/></svg>
-            </span>
-            <span class="iv-text" data-i18n="econ.iv4" data-i18n-html>~7,500 mature trees absorbing CO&#8322; per year</span>
-          </div>
-        </div>
+        <p class="body-text">Tell us the location, the load profile and how long the operation runs. We will come back with an assessment for that site &mdash; and we will say so if a relocatable plant does not earn its place there.</p>
+        <a class="faq-aside-cta" href="#contact" style="margin-top:24px">
+          Request a site assessment
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 4l5 4-5 4"/></svg>
+        </a>
       </div>
     </div>
   </div>
@@ -4640,7 +4225,7 @@
         <div class="partner-node">
           <div class="p-step">SUN2FOLD</div>
           <h4 data-i18n="part.n2h">Folding-PV core technology</h4>
-          <p data-i18n="part.n2p" data-i18n-html>Patented foldable PV platform &amp; mechanical IP. Saphira&rsquo;s exclusive technology partner.</p>
+          <p>Patented foldable PV platform &amp; mechanical IP. Saphira&rsquo;s technology partner.</p>
         </div>
       </div>
     </div>
@@ -4673,13 +4258,13 @@
     <div class="partner-delivery reveal d3">
       <div class="partner-delivery-header">
         <div class="label label-with-line" data-i18n="part.delLabel" data-i18n-html>Delivery &amp; project execution</div>
-        <h3 data-i18n="part.delH3" data-i18n-html>Flexible manufacturing. <span class="accent">Production in Austria.</span></h3>
+        <h3>Flexible manufacturing. <span class="accent">Engineered in Europe.</span></h3>
       </div>
       <div class="partner-delivery-grid">
         <div class="pd-tile">
           <div class="pd-num">01</div>
           <h4 data-i18n="part.pd1h">Lead time</h4>
-          <p data-i18n="part.pd1p" data-i18n-html>~1&ndash;2 months EXW standard. Available stock units may allow accelerated deployment.</p>
+          <p>About 3 months standard lead time. Available stock units may allow faster delivery.</p>
         </div>
         <div class="pd-tile">
           <div class="pd-num">02</div>
@@ -4704,8 +4289,8 @@
       <h3 class="reveal" data-i18n="part.gridH3" data-i18n-html>A high-margin, fast-deploying<br>solar solution for <span class="accent">new applications</span>.</h3>
       <div class="partner-stats reveal d1">
         <div class="ps-item">
-          <div class="ps-num">12&ndash;20<span class="symbol">wk</span></div>
-          <div class="ps-label" data-i18n="part.ps1">Order to power</div>
+          <div class="ps-num">~3<span class="symbol">mo</span></div>
+          <div class="ps-label">Standard lead time</div>
         </div>
         <div class="ps-item">
           <div class="ps-num">25<span class="symbol">yr</span></div>
@@ -4713,7 +4298,7 @@
         </div>
         <div class="ps-item">
           <div class="ps-num">2<span class="symbol">yr</span></div>
-          <div class="ps-label" data-i18n="part.ps3">Structural warranty</div>
+          <div class="ps-label">System warranty</div>
         </div>
       </div>
     </div>
@@ -4744,24 +4329,24 @@
         <details class="faq-item">
           <summary>
             <span class="faq-q-num">01 /</span>
-            <span class="faq-q-text" data-i18n="faq.q1">How long does a deployment take, from container arrival to power?</span>
+            <span class="faq-q-text">How long does a deployment take, from container arrival to power?</span>
             <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
           </summary>
-          <div class="faq-answer" data-i18n="faq.a1" data-i18n-html>
-            <p><strong>First deployment</strong> typically requires approximately 8&nbsp;hours with a team of four people. This includes site preparation, ground levelling using the supplied support legs, rail alignment and system commissioning.</p>
-            <p>After the one-time setup, the system can be <strong>deployed or retracted in approximately 25&nbsp;minutes</strong> through a fully automated process. The unit can then be relocated and redeployed repeatedly without civil works, concrete foundations or permanent infrastructure.</p>
+          <div class="faq-answer">
+            <p><strong>First setup</strong> takes about 8&nbsp;hours with a team of four: site preparation, levelling on the supplied support legs, rail alignment and commissioning. The same applies at every new site.</p>
+            <p>Once set up, the solar field <strong>extends or retracts in about 25&nbsp;minutes</strong> at the same site &mdash; fully automated, for cleaning or to protect it from storm. No civil works, no concrete foundation.</p>
           </div>
         </details>
 
         <details class="faq-item">
           <summary>
             <span class="faq-q-num">02 /</span>
-            <span class="faq-q-text" data-i18n="faq.q2">What&rsquo;s the lead time from order to power on site?</span>
+            <span class="faq-q-text">What&rsquo;s the lead time from order to power on site?</span>
             <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
           </summary>
-          <div class="faq-answer" data-i18n="faq.a2" data-i18n-html>
-            <p>Depending on destination and project scope, typical lead time ranges from <strong>10&ndash;20&nbsp;weeks</strong> from contract signature to a fully operational system on site. This includes production, ocean or road transport, customs handling and final commissioning by a local EPC partner.</p>
-            <p>Multi-unit orders benefit from <strong>parallel production scheduling</strong>, enabling faster deployment of larger fleets and phased project roll-outs.</p>
+          <div class="faq-answer">
+            <p>Standard lead time is <strong>about three months</strong>, depending on destination and project scope. Ocean or road transport, customs handling and commissioning by the local partner follow from there.</p>
+            <p>Multi-unit orders benefit from <strong>parallel production scheduling</strong>, enabling phased project roll-outs.</p>
           </div>
         </details>
 
@@ -4778,44 +4363,12 @@
           </div>
         </details>
 
+
+
+
         <details class="faq-item">
           <summary>
             <span class="faq-q-num">04 /</span>
-            <span class="faq-q-text" data-i18n="faq.q4">What warranty and asset lifetime do you offer?</span>
-            <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
-          </summary>
-          <div class="faq-answer" data-i18n="faq.a4" data-i18n-html>
-            <p><strong>Designed service life:</strong> ~25 years for the system as a whole, with standard service intervals.</p>
-            <p><strong>Warranty:</strong> a 2-year limited warranty covers the structure and deployment mechanics. PV modules, inverters and other electrical components carry their respective <strong>manufacturer warranties</strong>, which are typically substantially longer.</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>
-            <span class="faq-q-num">05 /</span>
-            <span class="faq-q-text" data-i18n="faq.q5">In which climates can Saphira Core operate?</span>
-            <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
-          </summary>
-          <div class="faq-answer" data-i18n="faq.a5" data-i18n-html>
-            <p>Operating envelope: <strong>&minus;30&nbsp;°C to +70&nbsp;°C</strong>, wind resistance up to <strong>89&nbsp;km/h (Bft&nbsp;9)</strong> deployed. Wind sensor with auto-retract above threshold.</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>
-            <span class="faq-q-num">06 /</span>
-            <span class="faq-q-text" data-i18n="faq.q6">Does the unit work as a standalone or only hybrid with diesel / BESS?</span>
-            <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
-          </summary>
-          <div class="faq-answer" data-i18n="faq.a6" data-i18n-html>
-            <p>Both. The EMS supports <strong>grid-forming and grid-following</strong> modes and parallel operation with diesel gensets and BESS — but the unit is hybrid-<em>ready</em>, not hybrid-<em>required</em>.</p>
-            <p>Pure PV daytime offset, PV + BESS for 24/7 off-grid, or PV + BESS + diesel for mission-critical sites. Microgrid integration and grid feed-in are both supported.</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>
-            <span class="faq-q-num">07 /</span>
             <span class="faq-q-text" data-i18n="faq.q7">How do shipping, customs and country compliance work?</span>
             <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
           </summary>
@@ -4827,7 +4380,7 @@
 
         <details class="faq-item">
           <summary>
-            <span class="faq-q-num">08 /</span>
+            <span class="faq-q-num">05 /</span>
             <span class="faq-q-text" data-i18n="faq.q8">What financing or leasing models are available?</span>
             <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
           </summary>
@@ -5422,7 +4975,9 @@
     var scrollTrack = document.querySelector('.deploy-scroll');
     var progressFill = document.querySelector('.deploy-progress-fill');
     var maxStep = 4;
-    var mobileMQ = window.matchMedia('(max-width: 900px)');
+    var mobileMQ = canvas.hasAttribute('data-autoplay')
+      ? { matches: true }
+      : window.matchMedia('(max-width: 900px)');
 
     // Reserve a small lead-in (5%) and tail (10%) of the scroll-track so step 0
     // and step 4 never align with the pin's enter/exit edges (which would visibly
@@ -5752,7 +5307,7 @@
         'TRANSPORT · 20 FT HC ON ROAD',
         'GROUND PREP · SUPPORTS DEPLOYING',
         'RAIL ALIGNMENT · LASER-GUIDED',
-        'UNFOLDING · PV ARRAY DEPLOY (~25 MIN)',
+        'EXTENDING · PV FIELD (~25 MIN)',
         'POWER LIVE · 134 KWP NOMINAL'
       ];
       ctx.fillStyle = 'rgba(255,255,255,0.5)';
@@ -6710,14 +6265,14 @@
         'hero.eyebrow2': 'Deployable Energy Infrastructure',
         'shift.cg1h': 'Fast first deployment',
         'shift.cg1p': 'Operational within hours, not weeks. One-time setup &asymp;&nbsp;8&nbsp;h with 4 persons.',
-        'shift.cg2h': 'Re-deployable in 25&nbsp;min',
-        'shift.cg2p': 'Once set up, the same unit relocates in 25&nbsp;minutes &mdash; fully automated.',
+        'shift.cg2h': 'Extend / retract in 25&nbsp;min',
+        'shift.cg2p': 'At the same site, fully automated.',
         'shift.cg3h': 'Automated operation',
         'shift.cg3p': 'Remote control, app-based, wind-safe &ndash; no operator required.',
         'shift.cg4h': 'Hybrid-ready architecture',
         'shift.cg4p': 'BESS and diesel integration standard.',
         'shift.cg5h': 'Strong economics',
-        'shift.cg5p': 'LCOE of USD 0.04&ndash;0.09 per kWh vs. 0.25&ndash;1.00 diesel.',
+        'shift.cg5p': 'Assessed per site.',
         'shift.cg6h': 'Engineered for tough environments',
         'shift.cg6p': '&ndash;30 &deg;C to +70 &deg;C, 89 km/h wind resistance.',
         'econ.num': '<span>/07</span> &nbsp;&nbsp; ECONOMICS',
@@ -6772,11 +6327,11 @@
         'part.n4p': 'Local sales and project execution. EPC, service, customer access. Margin per unit and project upside.',
         'part.n5h': 'Turnkey delivery',
         'part.n5p': 'Buys turnkey energy solution. Receives one integrated offering with local service network.',
-        'part.n2p': 'Patented foldable PV platform &amp; mechanical IP. Saphira&rsquo;s exclusive technology partner.',
+        'part.n2p': 'Patented foldable PV platform &amp; mechanical IP. Saphira&rsquo;s technology partner.',
         'part.step2': '02 &mdash; Local EPC / Partner',
         'part.step3': '03 &mdash; End Customer',
         'part.delLabel': 'Delivery &amp; project execution',
-        'part.delH3': 'Flexible manufacturing. <span class="accent">Production in Austria.</span>',
+        'part.delH3': 'Flexible manufacturing. <span class="accent">Engineered in Europe.</span>',
         'part.pd1h': 'Lead time',
         'part.pd1p': '~1&ndash;2 months EXW standard. Available stock units may allow accelerated deployment.',
         'part.pd2h': 'Custom engineering',
@@ -6804,7 +6359,7 @@
         'apps.h2': 'High-impact use cases<br>for mobile, containerized solar.',
         'apps.c1.name': 'Mining &amp; exploration',
         'apps.c1.stmt': 'Replace diesel at remote sites — reduce cost and fuel logistics.',
-        'apps.c1.desc': 'Continuous off-grid power for extraction sites at the resource frontier. Reduce diesel cost by up to 80%. Eliminate fuel logistics.',
+        'apps.c1.desc': 'Continuous off-grid power for extraction sites at the resource frontier. Fewer fuel deliveries, and a plant that moves with the operation.',
         'apps.c2.name': 'Construction &amp; infrastructure',
         'apps.c2.stmt': 'Temporary power for dynamic worksites — no grid required.',
         'apps.c2.desc': 'Temporary power for dynamic worksites (6–24 months). No grid required. Reusable across multiple projects. Predictable energy pricing.',
@@ -6826,10 +6381,10 @@
         'map.legend': 'Annual specific yield (kWh / kWp / yr)',
         'deploy.num': '<span>/04</span> &nbsp;&nbsp; DEPLOYMENT PROCESS',
         'deploy.label': 'From transport to power',
-        'deploy.h2': 'One-time setup. <span class="accent">Re-deployable in 25 min.</span>',
+        'deploy.h2': 'One-time setup. <span class="accent">Extends and retracts in 25&nbsp;min.</span>',
         'deploy.p1tag': 'Phase 01 — Initial Setup',
         'deploy.p1sum': '~8 h · 4 persons · one-time',
-        'deploy.p2tag': 'Phase 02 — Deploy / Re-deploy',
+        'deploy.p2tag': 'Phase 02 — Extend / retract',
         'deploy.p2sum': '~25 min · automated · repeatable',
         'deploy.s1t': 'Container transport',
         'deploy.s1m': 'Standard 20 ft HC logistics',
@@ -6964,7 +6519,7 @@
         'faq.aside.body': 'Every site is different — climate, logistics, load profile, hybrid mix. Drop us a brief and we’ll come back with a specific deployment plan.',
         'faq.aside.cta': 'Talk to the team',
         'faq.q1': 'How long does a deployment take, from container arrival to power?',
-        'faq.a1': '<p><strong>First deployment</strong> typically requires approximately 8&nbsp;hours with a team of four people. This includes site preparation, ground levelling using the supplied support legs, rail alignment and system commissioning.</p><p>After the one-time setup, the system can be <strong>deployed or retracted in approximately 25&nbsp;minutes</strong> through a fully automated process. The unit can then be relocated and redeployed repeatedly without civil works, concrete foundations or permanent infrastructure.</p>',
+        'faq.a1': '<p><strong>First deployment</strong> typically requires approximately 8&nbsp;hours with a team of four people. This includes site preparation, ground levelling using the supplied support legs, rail alignment and system commissioning.</p><p>After the one-time setup, the system can be <strong>deployed or retracted in approximately 25&nbsp;minutes</strong> through a fully automated process. The unit can be relocated without civil works, concrete foundations or permanent infrastructure.</p>',
         'faq.q2': 'What’s the lead time from order to power on site?',
         'faq.a2': '<p>Depending on destination and project scope, typical lead time ranges from <strong>10&ndash;20&nbsp;weeks</strong> from contract signature to a fully operational system on site. This includes production, ocean or road transport, customs handling and final commissioning by a local EPC partner.</p><p>Multi-unit orders benefit from <strong>parallel production scheduling</strong>, enabling faster deployment of larger fleets and phased project roll-outs.</p>',
         'faq.q3': 'Who handles installation, service and maintenance in-country?',
@@ -8003,43 +7558,41 @@ document.addEventListener('click', function (e) {
 
   var KB = [
     { id: 'product-overview', topic: 'Saphira Core overview', tags: ['product','overview','what','system'],
-      body: "Saphira Core is a rapidly deployable, containerized solar power system. It folds out from a standard 20 ft High Cube ISO container into a ~130 m long PV array, requiring a deployment area of about 130 × 8 m. It generates 134 kWp peak and approximately 200,000 kWh (200 MWh) per year per unit. It is hybrid-ready and works standalone, with battery storage (BESS), diesel gensets, or a utility grid connection." },
-    { id: 'deployment-time', topic: 'Deployment and redeployment time', tags: ['deploy','time','minutes','setup','fast'],
-      body: "Initial setup takes approximately 8 hours with a 4-person crew (positioning, leveling, rail alignment, first deployment). After commissioning, the foldable PV array deploys or retracts automatically in approximately 25 minutes via a motor-driven chain mechanism and operator panel, handheld remote, or app." },
+      body: "Saphira Core is a rapidly deployable, containerized solar power system. It folds out from a standard 20 ft High Cube ISO container into a ~130 m long PV array, requiring a deployment area of about 130 × 8 m. It has 134 kWp nominal capacity; annual yield depends on the site (roughly 150–280 MWh per unit across temperate to very high irradiation). It is hybrid-ready and works standalone, with battery storage (BESS), diesel gensets, or a utility grid connection. There is no battery inside the container." },
+    { id: 'deployment-time', topic: 'Setup, extend/retract and relocation time', tags: ['deploy','time','minutes','setup','fast'],
+      body: "Initial setup takes approximately 8 hours with a 4-person crew (positioning, leveling, rail alignment, first deployment). After commissioning, the PV field extends or retracts automatically at the same site in approximately 25 minutes via a motor-driven chain mechanism and operator panel, handheld remote, or app. Moving the plant to a new site takes about half a day to dismantle and about 8 hours to set up again, plus transport." },
     { id: 'capacity', topic: 'Power capacity and energy yield', tags: ['kwp','kwh','power','capacity','yield','generation','module','modules'],
-      body: "Each Saphira Core unit has 134 kWp installed capacity (200 modules × 670 Wp bifacial, 10 strings of 20 modules) and generates roughly 200,000 kWh per year depending on site irradiation. Units are modular — scale linearly by adding units." },
+      body: "Each Saphira Core unit has 134 kWp installed capacity (200 modules × 670 Wp bifacial, 10 strings of 20 modules) with an annual yield that depends on the site: about 230–280 MWh at very high irradiation, 210–240 high, 190–215 medium, 150–200 temperate. Units are modular — scale linearly by adding units." },
     { id: 'environment', topic: 'Operating environment', tags: ['temperature','wind','harsh','climate','environment'],
-      body: "Saphira Core is engineered for harsh sites: operating temperature −30 °C to +70 °C, humidity 5–95 %, operational winds 0–89 km/h (Bft 9), terrain slope up to 5 %, terrain unevenness up to 0.5 m. Wind sensors trigger automatic retraction before storms. Retraction is required before snowfall or hail." },
+      body: "Saphira Core is engineered for harsh sites: operating temperature −30 °C to +70 °C, humidity 5–95 %, wind: 89 km/h is the worst case for the extended field at its least favourable orientation, typically 110–120 km/h after a site-specific assessment, terrain slope up to 5 %, terrain unevenness up to 0.5 m. Wind sensors trigger automatic retraction before storms. Retraction is required before snowfall or hail." },
     { id: 'hybrid', topic: 'Hybrid architecture (PV + BESS + diesel + grid)', tags: ['hybrid','bess','battery','diesel','grid','ems'],
-      body: "Saphira Core integrates with a hybrid energy architecture managed by an Energy Management System (EMS): solar PV provides primary generation, BESS handles storage and grid-forming, diesel gensets serve as backup, and grid tie-in is used where available. Inverters support grid-forming and grid-following modes and are configured per project to match local grid codes (50/60 Hz)." },
+      body: "Saphira Core integrates with a hybrid energy architecture managed by an Energy Management System (EMS): solar PV provides primary generation, an external BESS handles storage, diesel gensets run in parallel or as backup, and grid tie-in is used where available. The BESS sits outside the container and is AC- or DC-coupled per project. Inverters are configured per project to match local grid codes (50/60 Hz)." },
     { id: 'logistics', topic: 'Logistics and transport', tags: ['transport','container','logistics','ship','rail','truck','weight'],
       body: "The system fits into one standard 20 ft High Cube ISO container, system weight approximately 14 tonnes. It ships by sea, rail, or truck without special permits. Integrated forklift pockets and crane corners simplify handling." },
     { id: 'use-defence', topic: 'Defence and critical infrastructure use case', tags: ['defence','defense','military','critical','fob'],
       body: "For defence and critical infrastructure, Saphira Core provides silent, low-signature power for mission-critical operations. It replaces or reduces diesel consumption at forward operating bases, eliminating vulnerable fuel-convoy logistics and integrating with existing gensets and BESS for continuous power." },
     { id: 'use-mining', topic: 'Mining use case', tags: ['mining','mine','remote','esg'],
-      body: "Mining sites typically run on diesel gensets. Replacing or hybridizing those with Saphira Core can cut diesel costs by up to ~80 % depending on irradiation and load profile, supports ESG and regulatory compliance, and the system redeploys when mining operations move." },
+      body: "Mining sites typically run on diesel gensets. Hybridizing those with Saphira Core reduces diesel consumption; how much depends on the load profile, irradiation and battery sizing, so it is assessed per site. It supports ESG reporting, and the plant is relocatable when the operation moves." },
     { id: 'use-disaster', topic: 'Disaster relief and humanitarian missions', tags: ['disaster','relief','humanitarian','emergency'],
       body: "For disaster relief, Saphira Core can be transported by truck or air to a damaged region and become operational within hours of arrival, providing independent power for shelters, field hospitals, communications, and water treatment without requiring local fuel supply." },
     { id: 'use-industrial', topic: 'Industrial and construction use case', tags: ['industrial','construction','worksite','temporary'],
-      body: "For 6–24-month construction projects and dynamic industrial worksites, Saphira Core provides on-site power with no grid extension and no permanent infrastructure. It can be redeployed on the next project, with predictable energy pricing across the contract." },
+      body: "For 6–24-month construction projects and dynamic industrial worksites, Saphira Core provides on-site power with no grid extension and no permanent infrastructure. It is relocatable to the next project." },
     { id: 'use-islands', topic: 'Island grids, resorts, off-grid communities', tags: ['island','resort','off-grid','offgrid','community'],
-      body: "Islands and remote resorts pay premium prices for diesel-based electricity. Saphira Core paired with BESS reduces dependence on imported fuel, lowers energy cost dramatically, and improves sustainability positioning. Units can be scaled to load growth without civil works." },
+      body: "Islands and remote resorts pay premium prices for diesel-based electricity. Saphira Core paired with BESS reduces dependence on imported fuel, and improves sustainability positioning. Units can be scaled to load growth without civil works." },
     { id: 'savings', topic: 'Diesel and CO2 savings', tags: ['savings','diesel','co2','carbon','emissions','fuel'],
-      body: "A typical Saphira Core unit replaces roughly 50,000 litres of diesel per year and avoids approximately 150 tonnes of CO₂ emissions annually, subject to site irradiation, dispatch strategy, and BESS sizing. Typical payback in diesel-replacement scenarios is 2–4 years." },
-    { id: 'lcoe', topic: 'Levelized cost of energy (LCOE)', tags: ['lcoe','kwh','cost'],
-      body: "Diesel-generator LCOE typically ranges from USD 0.25 to 1.00 per kWh in remote operations. A Saphira Core hybrid scenario typically delivers USD 0.04–0.09 per kWh, depending on irradiation, financing, and BESS sizing." },
+      body: "Diesel and CO₂ savings depend on the site: irradiation, load profile, dispatch strategy and BESS sizing. They are calculated per site in a site assessment rather than stated as a general figure." },
     { id: 'certification', topic: 'Certifications and standards', tags: ['certificate','certification','tuev','tuv','tüv','ce','standard','warranty'],
       body: "The Saphira Core system is TÜV Süd-tested and CE-certified. Inverters and PV modules are selected per project to comply with local grid codes." },
     { id: 'automation', topic: 'Automation and control', tags: ['automation','automatic','autonomous','remote','control','app'],
       body: "Deployment, retraction, and end-position alignment are fully automated. Operators control the system via operator panel, handheld remote, or app. Wind monitoring, emergency stop, and warning lights are integrated. Autonomous operation is supported and remote monitoring is compatible." },
-    { id: 'production', topic: 'Production and lead time', tags: ['production','lead','delivery','made','austria'],
-      body: "Saphira Core is produced in Austria with a typical lead time of 1–2 months EXW." },
-    { id: 'sites', topic: 'Live deployments', tags: ['sites','reference','deployed','where','chile','germany','slovenia'],
-      body: "Saphira Core systems are operating in Germany (industrial / coal-plant site), Slovenia (industrial peak-shaving), and Antofagasta, Chile (port operations, hybrid PV + BESS + diesel). Company headquarters and production are in Austria." },
+    { id: 'production', topic: 'Production and lead time', tags: ['production','lead','delivery','made'],
+      body: "Saphira Core is engineered in Europe. Standard lead time is about three months." },
+    { id: 'sites', topic: 'Live deployments', tags: ['sites','reference','deployed','where'],
+      body: "More than 20 systems based on our technology are in operation across Europe, Asia and South America. Saphira Systems is headquartered in Austria." },
     { id: 'business', topic: 'Business model and partners', tags: ['partner','epc','business','channel','sales'],
       body: "Saphira Systems is an infrastructure-module manufacturer, not an EPC and not a solar installer. Local EPC partners own customer relationships and field execution. End customers receive an integrated turnkey solution via the partner." },
     { id: 'company', topic: 'Company', tags: ['company','about','headquarters','ceo','contact','sun2fold'],
-      body: "Saphira Systems is an Austrian energy-infrastructure company building rapidly deployable solar-hybrid systems. CEO Patrick Pfeiffer. Contact info@saphira-systems.at. Technology partnership with Sun2Fold." }
+      body: "Saphira Systems is an Austrian energy-infrastructure company building rapidly deployable solar-hybrid systems. Managing director Patrick Pfeiffer. Contact info@saphira-systems.at. Technology partnership with Sun2Fold." }
   ];
 
   var SAPHIRA_TOKENS = ['saphira','saphi','core','sun2fold','solar','pv','panel','panels','module','modules','battery','batteries','bess','diesel','hybrid','container','containerized','deploy','deployment','deploys','deployed','redeploy','kwh','kwp','mwh','kw','off-grid','off grid','offgrid','grid','ems','energy','power','fuel','savings','payback','roi','mining','mine','defence','defense','military','army','fob','disaster','humanitarian','relief','telecom','tower','industrial','construction','worksite','island','resort','co2','carbon','emission','emissions','lcoe','tüv','tuv','ce','certif','wind','temperature','logistics','transport','ship','rail','truck','automat','autonomous','remote','app','control','site','sites','austria','germany','slovenia','chile','antofagasta','epc','partner','system','unit','units','yield','irradiation','footprint','weight','dimension','dimensions','spec','specs','warranty'];
