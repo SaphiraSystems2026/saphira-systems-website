@@ -773,4 +773,148 @@
     recompute();
   })();
 
+  // ───── WORLD MAP — Saphira Global Solar Yield ─────
+  (function() {
+    var solarYieldData = [
+      { city: 'Antofagasta', country: 'Chile', x: 304.4, y: 315.7, lon: -70.4, lat: -23.65, yield: 2500, role: 'pin' },
+      { city: 'Los Angeles', country: 'USA', x: 171.6, y: 155.4, lon: -118.24, lat: 34.05, yield: 1950, role: 'pin' },
+      { city: 'Riyadh', country: 'Saudi Arabia', x: 629.8, y: 181.6, lon: 46.72, lat: 24.63, yield: 2150, role: 'pin' },
+      { city: 'Kalgoorlie', country: 'Australia', x: 837.4, y: 335.4, lon: 121.47, lat: -30.75, yield: 2050, role: 'pin' },
+      { city: 'Cape Town', country: 'South Africa', x: 551.2, y: 344.2, lon: 18.42, lat: -33.92, yield: 1900, role: 'pin' },
+      { city: 'Nairobi', country: 'Kenya', x: 602.3, y: 253.6, lon: 36.82, lat: -1.29, yield: 2050, role: 'pin' },
+      { city: 'Berlin', country: 'Germany', x: 537.2, y: 104.1, lon: 13.4, lat: 52.52, yield: 1000, role: 'pin' },
+      { city: 'Manila', country: 'Philippines', x: 836.1, y: 209.4, lon: 120.98, lat: 14.6, yield: 1750, role: 'pin' },
+      { city: 'Almaty', country: 'Kazakhstan', x: 713.8, y: 129.8, lon: 76.95, lat: 43.26, yield: 1700, role: 'pin' },
+      { city: 'Honolulu', country: 'USA', x: 61.5, y: 190.8, lon: -157.85, lat: 21.31, yield: 1850, role: 'dot' },
+      { city: 'Miami', country: 'USA', x: 277.2, y: 178.4, lon: -80.19, lat: 25.76, yield: 1700, role: 'dot' },
+      { city: 'Mexico City', country: 'Mexico', x: 224.6, y: 196.0, lon: -99.13, lat: 19.43, yield: 1900, role: 'dot' },
+      { city: 'Panama City', country: 'Panama', x: 279.1, y: 225.1, lon: -79.52, lat: 8.98, yield: 1750, role: 'dot' },
+      { city: 'Sao Paulo', country: 'Brazil', x: 370.5, y: 315.4, lon: -46.63, lat: -23.55, yield: 1700, role: 'dot' },
+      { city: 'Dakar', country: 'Senegal', x: 451.5, y: 209.2, lon: -17.45, lat: 14.69, yield: 2000, role: 'dot' },
+      { city: 'Kinshasa', country: 'DR Congo', x: 542.4, y: 262.3, lon: 15.27, lat: -4.44, yield: 1700, role: 'dot' },
+      { city: 'Cairo', country: 'Egypt', x: 586.8, y: 166.6, lon: 31.24, lat: 30.04, yield: 2100, role: 'dot' },
+      { city: 'Mumbai', country: 'India', x: 702.3, y: 197.0, lon: 72.83, lat: 19.08, yield: 1750, role: 'dot' },
+      { city: 'Singapore', country: 'Singapore', x: 788.4, y: 246.3, lon: 103.82, lat: 1.35, yield: 1600, role: 'dot' },
+      { city: 'Kupang', country: 'Indonesia', x: 843.3, y: 278.3, lon: 123.6, lat: -10.18, yield: 1900, role: 'dot' },
+      { city: 'Beijing', country: 'China', x: 823.4, y: 139.2, lon: 116.41, lat: 39.9, yield: 1450, role: 'dot' },
+      { city: 'Tokyo', country: 'Japan', x: 888.0, y: 150.9, lon: 139.69, lat: 35.69, yield: 1250, role: 'dot' },
+      { city: 'Brisbane', country: 'Australia', x: 925.1, y: 326.3, lon: 153.03, lat: -27.47, yield: 1750, role: 'dot' }
+    ];
+
+    var ns = 'http://www.w3.org/2000/svg';
+    var markersG = document.getElementById('markers');
+    var tooltip = document.getElementById('map-tooltip');
+    if (!markersG) return;
+
+    function showTip(m, evt) {
+      tooltip.querySelector('.t-name').textContent = m.city;
+      tooltip.querySelector('.t-data').textContent = m.country;
+      tooltip.querySelector('.t-yield').textContent = m.yield.toLocaleString() + ' kWh/kWp/yr';
+      tooltip.classList.add('show');
+      if (evt) positionTip(evt);
+    }
+    function hideTip() { tooltip.classList.remove('show'); }
+    function positionTip(e) {
+      var wrap = document.querySelector('.map-wrap').getBoundingClientRect();
+      var x = e.clientX - wrap.left;
+      var y = e.clientY - wrap.top;
+      // clamp inside
+      x = Math.max(110, Math.min(wrap.width - 110, x));
+      y = Math.max(80,  Math.min(wrap.height - 20,  y));
+      tooltip.style.left = x + 'px';
+      tooltip.style.top  = y + 'px';
+    }
+
+    solarYieldData.forEach(function(m, idx) {
+      var g = document.createElementNS(ns, 'g');
+      g.setAttribute('transform', 'translate(' + m.x + ', ' + m.y + ')');
+      g.style.cursor = 'pointer';
+
+      if (m.role === 'pin') {
+        // Animated ring (pulse)
+        var ring = document.createElementNS(ns, 'circle');
+        ring.setAttribute('r', '4');
+        ring.setAttribute('fill', 'none');
+        ring.setAttribute('stroke', '#F2C63D');
+        ring.setAttribute('stroke-width', '1');
+        var aR = document.createElementNS(ns, 'animate');
+        aR.setAttribute('attributeName', 'r');
+        aR.setAttribute('from', '4'); aR.setAttribute('to', '16');
+        aR.setAttribute('dur', '2.6s');
+        aR.setAttribute('begin', (idx * 0.25) + 's');
+        aR.setAttribute('repeatCount', 'indefinite');
+        ring.appendChild(aR);
+        var aO = document.createElementNS(ns, 'animate');
+        aO.setAttribute('attributeName', 'opacity');
+        aO.setAttribute('from', '0.7'); aO.setAttribute('to', '0');
+        aO.setAttribute('dur', '2.6s');
+        aO.setAttribute('begin', (idx * 0.25) + 's');
+        aO.setAttribute('repeatCount', 'indefinite');
+        ring.appendChild(aO);
+
+        var halo = document.createElementNS(ns, 'circle');
+        halo.setAttribute('r', '8');
+        halo.setAttribute('fill', 'rgba(242,198,61,0.30)');
+
+        var dot = document.createElementNS(ns, 'circle');
+        dot.setAttribute('r', '3.2');
+        dot.setAttribute('fill', '#F2C63D');
+
+        var lbl = document.createElementNS(ns, 'text');
+        lbl.setAttribute('y', m.y > 250 ? '20' : '-12');
+        lbl.setAttribute('text-anchor', 'middle');
+        lbl.setAttribute('fill', '#F2C63D');
+        lbl.setAttribute('font-family', 'Inter');
+        lbl.setAttribute('font-size', '13');
+        lbl.setAttribute('font-weight', '800');
+        lbl.setAttribute('letter-spacing', '-0.5');
+        lbl.textContent = m.yield.toLocaleString();
+
+        var sub = document.createElementNS(ns, 'text');
+        sub.setAttribute('y', m.y > 250 ? '30' : '-22');
+        sub.setAttribute('text-anchor', 'middle');
+        sub.setAttribute('fill', 'rgba(255,255,255,0.60)');
+        sub.setAttribute('font-family', 'Inter');
+        sub.setAttribute('font-size', '7.5');
+        sub.setAttribute('font-weight', '500');
+        sub.setAttribute('letter-spacing', '1.2');
+        sub.textContent = m.city.toUpperCase();
+
+        g.appendChild(ring);
+        g.appendChild(halo);
+        g.appendChild(dot);
+        g.appendChild(lbl);
+        g.appendChild(sub);
+      } else {
+        // hover-only dot
+        var hdot = document.createElementNS(ns, 'circle');
+        hdot.setAttribute('r', '2.5');
+        hdot.setAttribute('fill', '#F2C63D');
+        hdot.setAttribute('opacity', '0.55');
+        hdot.setAttribute('class', 'hover-dot');
+        var aP = document.createElementNS(ns, 'animate');
+        aP.setAttribute('attributeName', 'opacity');
+        aP.setAttribute('values', '0.35;0.75;0.35');
+        aP.setAttribute('dur', '3.2s');
+        aP.setAttribute('begin', (idx * 0.4) + 's');
+        aP.setAttribute('repeatCount', 'indefinite');
+        hdot.appendChild(aP);
+        g.appendChild(hdot);
+      }
+
+      // hit target (transparent, bigger for easier hover)
+      var hit = document.createElementNS(ns, 'circle');
+      hit.setAttribute('r', '14');
+      hit.setAttribute('fill', 'transparent');
+      g.appendChild(hit);
+
+      g.addEventListener('mouseenter', function(e) { showTip(m, e); });
+      g.addEventListener('mousemove', positionTip);
+      g.addEventListener('mouseleave', hideTip);
+      g.addEventListener('click', function(e) { showTip(m, e); });
+
+      markersG.appendChild(g);
+    });
+  })();
+
 })();
