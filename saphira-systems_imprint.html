@@ -6,9 +6,7 @@
 <title>Imprint — Saphira Systems</title>
 <meta name="description" content="Imprint of Saphira Systems GmbH per § 14 UGB, § 5 E-Commerce-Gesetz (ECG) and § 25 Mediengesetz." />
 <meta name="robots" content="index, follow" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts/inter.css">
 <style>
   :root {
     --saphira-dark: #17191E;
@@ -318,24 +316,9 @@
     <p>All content on this website &mdash; including text, graphics, logos, photographs, renderings, animations and code &mdash; is protected by Austrian and EU copyright law unless explicitly marked otherwise. Re-use, reproduction or commercial use requires prior written consent.</p>
   </section>
 
-  <!-- 8 — Web analytics & tracking -->
-  <section class="policy" id="analytics">
-    <h2><span class="num">06</span>Web analytics &amp; tracking</h2>
-    <p>This website uses the <strong>HubSpot</strong> tracking code to analyse how visitors use the site and to support our B2B sales process. When you visit, HubSpot sets cookies (e.g.&nbsp;<em>hubspotutk</em>) and processes data such as your IP address (shortened where supported), the pages you view, the referring page, your approximate region and your browser/device. This lets us recognise returning visitors and measure the reach of our content. We do <strong>not</strong> use this data for advertising or for automated decision-making.</p>
-    <div class="data-table">
-      <div class="data-row"><div class="k">Tool</div><div class="v">HubSpot tracking code (account 148629803, EU data centre &mdash; <em>js-eu1.hs-scripts.com</em>)</div></div>
-      <div class="data-row"><div class="k">Provider</div><div class="v">HubSpot Ireland Limited, 1 Sir John Rogerson&rsquo;s Quay, Dublin&nbsp;2, Ireland (parent: HubSpot,&nbsp;Inc., USA)</div></div>
-      <div class="data-row"><div class="k">Purpose</div><div class="v">Reach measurement, usage analysis and qualification of B2B inquiries</div></div>
-      <div class="data-row"><div class="k">Legal basis</div><div class="v">Art.&nbsp;6&nbsp;(1)&nbsp;(f) GDPR &mdash; our legitimate interest in a needs-based, efficient B2B website</div></div>
-      <div class="data-row"><div class="k">Storage</div><div class="v">HubSpot analytics cookies expire after a defined period (the main <em>hubspotutk</em> cookie after several months) and can be deleted in your browser at any time</div></div>
-    </div>
-    <p><strong>Transfer to third countries.</strong> Data is primarily processed in HubSpot&rsquo;s EU data centre. Where data is transferred to the parent company in the USA, this is safeguarded by the EU&ndash;U.S. Data Privacy Framework and, in addition, by EU Standard Contractual Clauses under Art.&nbsp;46 GDPR.</p>
-    <p><strong>Your right to object (Art.&nbsp;21 GDPR).</strong> Because this processing is based on our legitimate interest, you may object to it at any time with effect for the future. To do so you can block or delete the HubSpot cookies in your browser settings, use a browser add-on that prevents tracking, or simply contact us at <a href="mailto:info@saphira-systems.at">info@saphira-systems.at</a>. Further details are available in HubSpot&rsquo;s privacy notice at <a href="https://legal.hubspot.com/privacy-policy" target="_blank" rel="noopener">legal.hubspot.com/privacy-policy</a> and in our <a href="saphira-systems_privacy.html">Privacy Policy</a>.</p>
-  </section>
-
   <!-- 9 — Contact for legal matters -->
   <section class="policy" id="contact">
-    <h2><span class="num">07</span>Contact for legal matters</h2>
+    <h2><span class="num">06</span>Contact for legal matters</h2>
     <p>For legal enquiries, takedown requests or data-protection questions, please write to <a href="mailto:info@saphira-systems.at">info@saphira-systems.at</a> &middot; <a href="tel:+436604444836">+43&nbsp;660&nbsp;444&nbsp;4836</a>. For privacy-specific questions see also the <a href="saphira-systems_privacy.html">Privacy Policy</a>.</p>
   </section>
 </main>
@@ -350,8 +333,17 @@
   <div>&copy; 2026 Saphira Systems GmbH &middot; Power. Deployed. Anywhere.</div>
 </footer>
 
-<!-- Start of HubSpot Embed Code -->
-<script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/148629803.js"></script>
-<!-- End of HubSpot Embed Code -->
+<!-- HubSpot tracking: only if the visitor accepted it in the cookie banner on the home page -->
+<script>
+(function () {
+  var c = null;
+  try { c = localStorage.getItem('saphira-analytics-consent'); } catch (e) {}
+  if (c !== 'granted') return;
+  var s = document.createElement('script');
+  s.id = 'hs-script-loader'; s.async = true; s.defer = true;
+  s.src = '//js-eu1.hs-scripts.com/148629803.js';
+  document.body.appendChild(s);
+})();
+</script>
 </body>
 </html>
