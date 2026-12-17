@@ -63,11 +63,10 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Inter as a single variable font (wght 300..800): one woff2 (~48 KB) covers
      every weight we use, replacing 6 separate static-weight downloads. Same look. -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts/inter.css">
 <style>
   :root {
     --saphira-dark: #17191E;
@@ -5125,6 +5124,8 @@
       <a href="saphira-systems_privacy.html" data-i18n="footer.legal.privacy">Privacy</a>
       <span class="legal-sep" aria-hidden="true">·</span>
       <a href="saphira-systems_imprint.html" data-i18n="footer.legal.imprint">Imprint</a>
+      <span class="legal-sep" aria-hidden="true">·</span>
+      <a href="#cookie-settings" data-cookie-settings>Cookie settings</a>
     </span>
     <span data-i18n="footer.tagline">Power. Deployed. Anywhere.</span>
   </div>
@@ -7893,9 +7894,9 @@ document.addEventListener('click', function (e) {
 <!-- Cookie / analytics consent — GDPR opt-in: Google Analytics loads ONLY after Accept -->
 <div id="consent-banner" class="consent-banner" role="dialog" aria-label="Privacy consent">
   <div class="consent-text">
-    We use Google Analytics for anonymous usage statistics — loaded only if you accept.
-    We also use HubSpot to analyse site usage for our B2B sales process. See our
-    <a href="saphira-systems_privacy.html">Privacy Policy</a>.
+    With your consent we use Google Analytics and HubSpot to measure how this site is used.
+    Neither loads unless you accept, and you can change your choice at any time under
+    &ldquo;Cookie settings&rdquo; in the footer. See our <a href="saphira-systems_privacy.html">Privacy Policy</a>.
   </div>
   <div class="consent-actions">
     <button type="button" class="consent-btn decline" id="consent-decline">Decline</button>
@@ -7986,8 +7987,36 @@ document.addEventListener('click', function (e) {
     store('granted'); hide(); loadGA(); loadHS();
   });
   document.getElementById('consent-decline').addEventListener('click', function () {
+    var wasGranted = window.__gaLoaded || window.__hsLoaded;
     store('denied'); hide();
+    if (wasGranted) location.reload();
   });
+
+  // Withdraw or change consent (Art. 7 (3) GDPR): forget the choice, delete
+  // the analytics cookies and reload, so the banner asks again.
+  function resetConsent() {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    var host = location.hostname, parts = host.split('.');
+    var domains = ['', host, '.' + host];
+    if (parts.length > 2) domains.push('.' + parts.slice(-2).join('.'));
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (/^(_ga|_gid|_gat|hubspotutk|__hs|messagesUtk)/.test(name)) {
+        domains.forEach(function (d) {
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+        });
+      }
+    });
+    history.replaceState(null, '', location.pathname + location.search);
+    location.reload();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cookie-settings]'), function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); resetConsent(); });
+  });
+  if (location.hash === '#cookie-settings') {
+    if (choice === 'granted' || choice === 'denied') resetConsent();
+    else history.replaceState(null, '', location.pathname + location.search);
+  }
 })();
 </script>
 <script>
