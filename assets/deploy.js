@@ -83,7 +83,7 @@
   var lastText = null, lastCount = null, lastSub = null, lastState = null;
   function setReadout(idx, count, state) {
     var t = LABELS[idx] || '', s = SUBS[idx] || '';
-    var c = count == null ? '' : ' · ' + count + '/' + SEGMENTS + ' segments';
+    var c = count == null ? '' : ' · ' + Math.round(count / SEGMENTS * 100) + ' %';
     if (t !== lastText) { drText.textContent = t; lastText = t; }
     if (c !== lastCount) { drCount.textContent = c; lastCount = c; }
     if (s !== lastSub) { drSub.textContent = s; lastSub = s; }
