@@ -54,14 +54,22 @@
   }
 
   /* ─── Hybrid day cycle ───
-     Four nodes (Saphira Core, external battery, diesel genset, site load) and a
-     24-hour clock. A small dispatch model decides, per quarter hour, which
-     source carries the load:
+     Nodes: Saphira Core, external battery, diesel genset, optional grid, site
+     load — and a 24-hour clock. A small dispatch model decides, per quarter
+     hour, which source carries the load:
        1. Saphira Core supplies the load directly while the sun is up.
-       2. Surplus charges the battery; the battery discharges into a deficit.
-       3. The genset covers only what sun and battery cannot.
+       2. Surplus charges the battery; the battery discharges into a deficit
+          (including short daytime peaks).
+       3. Off-grid: the genset covers only what sun and battery cannot.
+          Grid-connected: the grid does that and takes surplus once the battery
+          is full; the genset runs only during a grid outage.
      All values are relative and unitless. The visual shows behaviour only —
-     no percentages, energy or fuel figures are rendered anywhere. */
+     no percentages, energy or fuel figures are rendered anywhere.
+
+     Markup hooks on the [data-hy] container:
+       data-presets="off-grid,grid"   which presets get a chip (one → no chips)
+       data-preset="off-grid"         which one is selected first
+     Available presets: off-grid, grid, drilling-camp, relief-camp, pump-station. */
   (function() {
     var root = document.querySelector('[data-hy]');
     if (!root) return;
@@ -71,49 +79,77 @@
     function bump(h, c, s) { var d = (h - c) / s; return Math.exp(-0.5 * d * d); }
     function ramp(h, a, b) { return Math.max(0, Math.min(1, (h - a) / (b - a))); }
     function sun(h) { return h <= 6 || h >= 18 ? 0 : Math.pow(Math.sin(Math.PI * (h - 6) / 12), 1.3); }
+    // Short daytime peaks (start-ups, kitchen, pump start) sit on top of the base
+    // load. Solar alone does not cover them; the battery does. Battery size per
+    // preset is set so that it is full only briefly, late in the charging window.
+    function peaks(h, list, s) { var v = 0; for (var i = 0; i < list.length; i++) v += bump(h, list[i], s); return v; }
+    function noCloud() { return 1; }
 
     var PRESETS = {
-      drill: {
-        desc: 'Constant load day and night. Saphira Core covers part of the day, the battery takes the early evening, the genset runs at night and supports peaks.',
-        load: function(h) { return 0.62 + 0.12 * bump(h, 6.5, 0.6) + 0.12 * bump(h, 18.5, 0.6); },
-        cloud: function() { return 1; },
-        cap: 1.6, rate: 0.55,
-        loadText: function(h) { return (bump(h, 6.5, 0.6) > 0.4 || bump(h, 18.5, 0.6) > 0.4) ? 'Shift change. Demand peaks.' : 'Constant demand, day and night.'; }
+      'off-grid': {
+        label: 'Off-grid site',
+        desc: 'No grid. Saphira Core carries the daytime load and charges the battery, the battery covers peaks and the evening, the genset covers only what sun and battery cannot.',
+        pk: [9.5, 13.0], pkS: 0.28, peakText: 'Short peak load.',
+        load: function(h) { return 0.20 + 0.16 * ramp(h, 6, 7.5) * (1 - ramp(h, 20, 22)) + 0.10 * bump(h, 19, 1.0) + 0.75 * peaks(h, this.pk, 0.28); },
+        cloud: noCloud, cap: 2.46, rate: 0.8,
+        loadText: function(h) { return h >= 7 && h < 21 ? 'Daytime demand.' : 'Low night demand.'; }
       },
-      relief: {
-        desc: 'Moderate daytime load, evening peak for lighting and cooking. Saphira Core charges the battery by day; the battery carries the evening and much of the night. The genset is backup.',
-        load: function(h) { return 0.14 + 0.16 * ramp(h, 6.5, 8) * (1 - ramp(h, 21.5, 23)) + 0.27 * bump(h, 19.5, 1.1); },
-        cloud: function() { return 1; },
-        cap: 2.7, rate: 0.6,
+      'grid': {
+        label: 'Grid-connected site',
+        grid: true, outage: [4.0, 5.5],
+        desc: 'With a grid connection. Saphira Core and the battery supply the site first; surplus is exported once the battery is full, the grid covers what is missing. The genset runs only during a grid outage.',
+        pk: [9.0, 14.5], pkS: 0.28, peakText: 'Short peak load.',
+        load: function(h) { return 0.20 + 0.28 * ramp(h, 6.5, 8) * (1 - ramp(h, 17, 19)) + 0.14 * bump(h, 19.5, 1.0) + 0.7 * peaks(h, this.pk, 0.28); },
+        cloud: noCloud, cap: 0.8, rate: 0.6,
+        loadText: function(h) { return h >= 7 && h < 18 ? 'Daytime demand.' : h >= 18 && h < 22 ? 'Evening demand.' : 'Low night demand.'; }
+      },
+      'drilling-camp': {
+        label: '24/7 drilling camp',
+        desc: 'Constant load day and night, with short peaks when equipment starts. Saphira Core covers the daytime base load, the battery covers peaks and the early evening, the genset runs at night.',
+        pk: [9.5, 12.0, 14.25], pkS: 0.28, peakText: 'Equipment start-up. Short peak.',
+        load: function(h) { return 0.60 + 0.10 * bump(h, 6.5, 0.6) + 0.10 * bump(h, 18.5, 0.6) + 0.6 * peaks(h, this.pk, 0.28); },
+        cloud: noCloud, cap: 0.86, rate: 0.7,
+        loadText: function(h) { return (bump(h, 6.5, 0.6) > 0.4 || bump(h, 18.5, 0.6) > 0.4) ? 'Shift change. Demand rises.' : 'Constant demand, day and night.'; }
+      },
+      'relief-camp': {
+        label: 'Relief camp',
+        desc: 'Moderate daytime load with kitchen peaks, evening peak for lighting and cooking. Saphira Core charges the battery by day; the battery covers the peaks, the evening and much of the night. The genset is backup.',
+        pk: [7.5, 12.25], pkS: 0.3, peakText: 'Kitchen peak.',
+        load: function(h) { return 0.10 + 0.24 * ramp(h, 6.5, 8) * (1 - ramp(h, 21, 22.5)) + 0.22 * bump(h, 19.6, 1.1) + 0.75 * bump(h, 7.5, 0.3) + 0.9 * bump(h, 12.25, 0.3); },
+        cloud: noCloud, cap: 3.0, rate: 0.9,
         loadText: function(h) { return h >= 17.5 && h < 22 ? 'Evening peak: lighting and cooking.' : (h >= 7 && h < 17.5 ? 'Moderate daytime demand.' : 'Low night demand.'); }
       },
-      pump: {
-        desc: 'Pumps run in daylight only. Saphira Core drives them directly, the battery smooths passing clouds, the genset stays on standby.',
-        load: function(h) { return 0.04 + 0.58 * ramp(h, 8, 8.5) * (1 - ramp(h, 15.5, 16)); },
+      'pump-station': {
+        label: 'Pump station',
+        desc: 'Pumps run in daylight only. Saphira Core drives them directly, the battery covers pump start-up and passing clouds, the genset stays on standby.',
+        pk: [9.0, 12.25], pkS: 0.25, peakText: 'Pump start-up. Short peak.',
+        load: function(h) { return 0.03 + 0.67 * ramp(h, 8.25, 8.75) * (1 - ramp(h, 15.5, 16)) + 0.55 * peaks(h, this.pk, 0.25); },
         cloud: function(h) { return 1 - 0.62 * bump(h, 10.6, 0.22) - 0.70 * bump(h, 13.9, 0.26); },
-        cap: 1.0, rate: 0.7,
-        loadText: function(h) { return h >= 8.25 && h < 15.75 ? 'Pumps running.' : 'Pumps off. Controls on standby.'; }
+        cap: 0.68, rate: 0.9,
+        loadText: function(h) { return h >= 8.5 && h < 15.75 ? 'Pumps running.' : 'Pumps off. Controls on standby.'; }
       }
     };
+    function gridUp(p, h) { return !!p.grid && !(h >= p.outage[0] && h < p.outage[1]); }
 
-    // Dispatch simulation → arrays of length STEPS (+ wrap sample)
+    // Dispatch simulation → arrays of length STEPS
     function simulate(p) {
       var soc = 0, out = null;
       for (var day = 0; day < 3; day++) {
-        out = { load: [], pv: [], chg: [], dis: [], gen: [], soc: [], cloud: [] };
+        out = { load: [], pv: [], chg: [], dis: [], gen: [], imp: [], exp: [], soc: [], cloud: [] };
         for (var i = 0; i < STEPS; i++) {
-          var h = i * DT, load = p.load(h), cl = p.cloud(h), pv = sun(h) * cl;
+          var h = i * DT, load = p.load(h), cl = p.cloud(h), pv = sun(h) * cl, up = gridUp(p, h);
           var direct = Math.min(pv, load), surplus = pv - direct, deficit = load - direct;
           var chg = Math.min(surplus, p.rate, (p.cap - soc) / DT);
           var dis = Math.min(deficit, p.rate, soc / DT);
-          var gen = deficit - dis;
+          var rest = deficit - dis; if (rest < 1e-4) rest = 0;
           soc += (chg - dis) * DT;
           out.load.push(load); out.pv.push(direct); out.chg.push(chg); out.dis.push(dis);
-          out.gen.push(gen < 1e-4 ? 0 : gen); out.soc.push(soc / p.cap); out.cloud.push(cl);
+          out.gen.push(up ? 0 : rest); out.imp.push(up ? rest : 0); out.exp.push(up ? surplus - chg : 0);
+          out.soc.push(soc / p.cap); out.cloud.push(cl);
         }
       }
       var max = 0;
-      for (var j = 0; j < STEPS; j++) max = Math.max(max, out.load[j], out.pv[j] + out.chg[j]);
+      for (var j = 0; j < STEPS; j++) max = Math.max(max, out.load[j], out.pv[j] + out.chg[j] + out.exp[j]);
       out.max = max * 1.08;
       return out;
     }
@@ -123,21 +159,42 @@
     // ── Elements ──
     function q(sel) { return root.querySelector(sel); }
     function qa(sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
-    var chips = qa('.hy-chip'), playBtn = q('[data-hy-play]'), playLabel = q('[data-hy-play-label]');
+    var playBtn = q('[data-hy-play]'), playLabel = q('[data-hy-play-label]'), chipRow = q('.hy-presets');
     var timeEl = q('[data-hy-time]'), dnEl = q('[data-hy-daynight]'), descEl = q('[data-hy-desc]');
     var sayEl = q('[data-hy-say]'), range = q('[data-hy-range]'), head = q('[data-hy-playhead]'), sunDot = q('[data-hy-sun]');
-    var nodes = {}, lanes = {};
-    ['core', 'batt', 'gen', 'load'].forEach(function(k) {
+    var outageEl = q('[data-hy-outage]');
+    var KEYS = ['core', 'batt', 'gen', 'grid', 'load'];
+    var nodes = {}, lanes = {}, bus = {}, mix = {}, paths = {};
+    KEYS.forEach(function(k) {
       var n = q('[data-node="' + k + '"]');
       nodes[k] = { el: n, status: n.querySelector('[data-status]'), meter: n.querySelector('[data-meter]') };
       lanes[k] = q('[data-lane="' + k + '"]');
     });
-    var busSegs = qa('.hy-bus');
-    var mix = { core: q('[data-mix="core"]'), batt: q('[data-mix="batt"]'), gen: q('[data-mix="gen"]') };
+    qa('.hy-bus').forEach(function(b) { bus[b.getAttribute('data-bus')] = b; });
+    qa('[data-mix]').forEach(function(m) { mix[m.getAttribute('data-mix')] = m; });
+    qa('[data-area]').forEach(function(a) { paths[a.getAttribute('data-area')] = a; });
     var cells = qa('.hy-cells i');
-    var paths = { gen: q('[data-area="gen"]'), batt: q('[data-area="batt"]'), core: q('[data-area="core"]'), chg: q('[data-area="chg"]'), load: q('[data-area="load"]') };
 
-    var preset = 'drill', sim = sims[preset];
+    // Chips: built from data-presets, so a page can offer its own selection.
+    var offered = (root.getAttribute('data-presets') || 'off-grid,grid').split(',')
+      .map(function(k) { return k.trim(); }).filter(function(k) { return PRESETS[k]; });
+    if (!offered.length) offered = ['off-grid', 'grid'];
+    var preset = root.getAttribute('data-preset');
+    if (!PRESETS[preset]) preset = offered[0];
+    if (offered.indexOf(preset) < 0) offered.unshift(preset);
+    var chips = [];
+    qa('.hy-chip').forEach(function(c) { c.parentNode.removeChild(c); });
+    offered.forEach(function(k) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'hy-chip';
+      b.setAttribute('data-preset', k); b.setAttribute('aria-pressed', 'false');
+      b.textContent = PRESETS[k].label;
+      b.addEventListener('click', function() { setPreset(k); });
+      chipRow.appendChild(b); chips.push(b);
+    });
+    if (offered.length < 2) chipRow.hidden = true;
+
+    var sim = sims[preset];
     var t = reduced ? 12 : 5;      // hours, 0..24
     var playing = !reduced, visible = false, rafId = 0, lastTs = 0;
     var DAY_MS = 36000;
@@ -150,14 +207,16 @@
       return d + 'Z';
     }
     function drawChart() {
-      var z = [], a = [], b = [], c = [], e = [], i;
-      for (i = 0; i < STEPS; i++) {
-        z.push(0); a.push(sim.gen[i]); b.push(a[i] + sim.dis[i]); c.push(b[i] + sim.pv[i]); e.push(c[i] + sim.chg[i]);
+      // stacked from the bottom: genset, grid import, battery, Saphira Core;
+      // above the load line: surplus into the battery, then export
+      var order = ['gen', 'imp', 'dis', 'pv', 'chg', 'exp'], names = ['gen', 'imp', 'batt', 'core', 'chg', 'exp'];
+      var lo = [], i, k;
+      for (i = 0; i < STEPS; i++) lo.push(0);
+      for (k = 0; k < order.length; k++) {
+        var hi = lo.map(function(v, idx) { return v + sim[order[k]][idx]; });
+        paths[names[k]].setAttribute('d', areaPath(lo, hi));
+        lo = hi;
       }
-      paths.gen.setAttribute('d', areaPath(z, a));
-      paths.batt.setAttribute('d', areaPath(a, b));
-      paths.core.setAttribute('d', areaPath(b, c));
-      paths.chg.setAttribute('d', areaPath(c, e));
       var d = '';
       for (i = 0; i <= STEPS; i++) d += (i ? 'L' : 'M') + i + ' ' + (100 - sim.load[i % STEPS] / sim.max * 100).toFixed(2);
       paths.load.setAttribute('d', d);
@@ -175,18 +234,19 @@
     }
     function setText(el, s) { if (el && el.textContent !== s) el.textContent = s; }
     function setAttr(el, k, v) { v = String(v); if (el && el.getAttribute(k) !== v) el.setAttribute(k, v); }
-    function setLane(el, lvl, kind) {
-      setAttr(el, 'data-level', lvl);
-      setAttr(el, 'data-kind', kind || '');
-    }
+    function setLane(el, lvl, kind) { setAttr(el, 'data-level', lvl); setAttr(el, 'data-kind', kind || ''); }
+    function meter(k, v) { nodes[k].meter.style.transform = 'scaleX(' + Math.min(1, v / sim.max).toFixed(3) + ')'; }
 
     function render() {
       var p = PRESETS[preset], tt = t % 24;
       var load = at(sim.load, tt), pv = at(sim.pv, tt), chg = at(sim.chg, tt), dis = at(sim.dis, tt),
-          gen = at(sim.gen, tt), soc = at(sim.soc, tt), cloud = at(sim.cloud, tt);
+          gen = at(sim.gen, tt), imp = at(sim.imp, tt), exp = at(sim.exp, tt), soc = at(sim.soc, tt), cloud = at(sim.cloud, tt);
       var e = EPS * sim.max;
-      var sunUp = sun(tt) > 0.01, pvOn = pv + chg > e, chgOn = chg > e, disOn = dis > e, genOn = gen > e;
+      var sunUp = sun(tt) > 0.01, pvAll = pv + chg + exp, pvOn = pvAll > e, chgOn = chg > e, disOn = dis > e,
+          genOn = gen > e, impOn = imp > e, expOn = exp > e;
       var covers = pv >= load - e;
+      var peak = peaks(tt, p.pk, p.pkS) > 0.35;
+      var hasGrid = !!p.grid, outage = hasGrid && !gridUp(p, tt);
 
       setText(timeEl, fmt(tt));
       setText(dnEl, sunUp ? 'Daylight' : 'Night');
@@ -195,67 +255,86 @@
       head.style.left = pct; sunDot.style.left = pct;
 
       // Saphira Core
-      var coreS = !sunUp ? 'No sun. Field idle.'
+      setText(nodes.core.status, !sunUp ? 'No sun. Field idle.'
         : cloud < 0.8 ? 'Cloud passing. Output reduced.'
         : !pvOn ? 'Sun low. Output starting.'
+        : covers && expOn ? 'Carrying the load. Surplus goes to the grid.'
         : covers && chgOn ? 'Carrying the load. Surplus goes to the battery.'
+        : peak ? 'At full output. The peak is above it.'
         : covers ? 'Carrying the load.'
-        : 'Supplying part of the load.';
-      setText(nodes.core.status, coreS);
+        : 'Supplying part of the load.');
       setAttr(nodes.core.el, 'data-state', pvOn ? 'on' : 'off');
-      nodes.core.meter.style.transform = 'scaleX(' + Math.min(1, (pv + chg) / sim.max).toFixed(3) + ')';
-      setLane(lanes.core, level(pv + chg), 'supply');
+      meter('core', pvAll);
+      setLane(lanes.core, level(pvAll), 'supply');
 
       // Battery
-      var battS = chgOn ? 'Charging from solar surplus.'
-        : disOn ? (sunUp && cloud < 0.8 ? 'Discharging. Filling the cloud dip.' : sunUp ? 'Discharging. Filling the gap.' : 'Discharging. Carrying the load.')
+      var shared = genOn || impOn;
+      setText(nodes.batt.status, chgOn ? 'Charging from solar surplus.'
+        : disOn ? (sunUp && cloud < 0.8 ? 'Discharging. Filling the cloud dip.' : sunUp && peak ? 'Discharging. Covering the peak.' : sunUp ? 'Discharging. Filling the gap.' : shared ? 'Discharging. Sharing the load.' : 'Discharging. Carrying the load.')
         : soc > 0.95 ? 'Full. Holding charge.'
         : soc < 0.05 ? 'At reserve level. Waiting for sun.'
-        : 'Idle. Holding charge.';
-      setText(nodes.batt.status, battS);
+        : 'Idle. Holding charge.');
       setAttr(nodes.batt.el, 'data-state', chgOn ? 'charge' : disOn ? 'on' : 'off');
-      var lit = soc > 0.01 ? Math.max(1, Math.round(soc * cells.length)) : 0;
+      var lit = (soc > 0.01 || disOn) ? Math.max(1, Math.round(soc * cells.length)) : 0;
       cells.forEach(function(c, i) { c.classList.toggle('on', i < lit); });
       setLane(lanes.batt, chgOn ? level(chg) : level(dis), chgOn ? 'charge' : 'supply');
 
       // Genset
-      var genS = genOn ? (pvOn || disOn ? 'Running. Covering the remainder.' : 'Running. Carrying the load.')
-        : 'Off. On standby.';
-      setText(nodes.gen.status, genS);
+      setText(nodes.gen.status, genOn ? (outage ? 'Running. Backup during the grid outage.' : pvOn || disOn ? 'Running. Covering the remainder.' : 'Running. Carrying the load.')
+        : hasGrid ? 'Off. Backup for grid outages.' : 'Off. On standby.');
       setAttr(nodes.gen.el, 'data-state', genOn ? 'on' : 'off');
-      nodes.gen.meter.style.transform = 'scaleX(' + Math.min(1, gen / sim.max).toFixed(3) + ')';
+      meter('gen', gen);
       setLane(lanes.gen, level(gen), 'supply');
 
+      // Grid
+      if (hasGrid) {
+        setText(nodes.grid.status, outage ? 'Outage. Grid unavailable.'
+          : expOn ? 'Taking solar surplus.'
+          : impOn ? (pvOn || disOn ? 'Supplying the remainder.' : 'Supplying the load.')
+          : 'Connected. No exchange.');
+        setAttr(nodes.grid.el, 'data-state', outage ? 'down' : expOn ? 'charge' : impOn ? 'on' : 'off');
+        meter('grid', expOn ? exp : imp);
+        setLane(lanes.grid, expOn ? level(exp) : level(imp), expOn ? 'charge' : 'supply');
+      }
+
       // Load
-      setText(nodes.load.status, p.loadText(tt));
-      nodes.load.meter.style.transform = 'scaleX(' + Math.min(1, load / sim.max).toFixed(3) + ')';
+      setText(nodes.load.status, peak ? p.peakText : p.loadText(tt));
+      meter('load', load);
       setLane(lanes.load, level(load), 'supply');
-      var tot = Math.max(1e-6, pv + dis + gen);
+      var tot = Math.max(1e-6, pv + dis + gen + imp);
       mix.core.style.flexGrow = (pv / tot).toFixed(3);
       mix.batt.style.flexGrow = (dis / tot).toFixed(3);
       mix.gen.style.flexGrow = (gen / tot).toFixed(3);
+      mix.grid.style.flexGrow = (imp / tot).toFixed(3);
 
-      // Bus segments: [core↔batt] [batt↔genset] [genset↔load on narrow layout] [to load]
-      setAttr(busSegs[0], 'data-on', pvOn ? 1 : 0);
-      setAttr(busSegs[1], 'data-on', 1);
-      setAttr(busSegs[2], 'data-on', genOn ? 1 : 0);
-      if (busSegs[3]) setAttr(busSegs[3], 'data-on', 1);
+      // Bus segments light up where power passes
+      setAttr(bus.a, 'data-on', pvOn ? 1 : 0);
+      setAttr(bus.b, 'data-on', 1);
+      setAttr(bus.c, 'data-on', genOn || impOn || expOn ? 1 : 0);
+      setAttr(bus.c, 'data-src', genOn && !impOn && !expOn && !hasGrid ? 'gen' : '');
+      setAttr(bus.g, 'data-on', impOn || expOn ? 1 : 0);
 
       // Narration
       var say;
-      if (!pvOn) {
-        say = (sunUp ? 'Sun low. ' : 'No sun. ') + (disOn && genOn ? 'Battery and genset share the load.'
+      if (outage) {
+        say = 'Grid outage. ' + (genOn ? (pvOn || disOn ? 'The genset covers the remainder.' : 'The genset carries the load as backup.')
+          : disOn ? 'The battery carries the load.' : 'Saphira Core carries the load.');
+      } else if (!pvOn) {
+        say = (sunUp ? 'Sun low. ' : 'No sun. ') + (disOn && (genOn || impOn) ? 'Battery and ' + (impOn ? 'grid' : 'genset') + ' share the load.'
           : disOn ? 'The battery carries the load. Genset off.'
+          : impOn ? 'Battery at reserve. The grid supplies the load. Genset off.'
           : 'Battery at reserve. The genset carries the load.');
       } else if (covers) {
-        say = chgOn ? 'Saphira Core carries the load and charges the battery. Genset off.'
+        say = expOn ? 'Saphira Core carries the load. Battery full. Surplus goes to the grid.'
+          : chgOn ? 'Saphira Core carries the load and charges the battery. Genset off.'
           : soc > 0.95 ? 'Saphira Core carries the load. Battery full. Genset off.'
           : 'Saphira Core carries the load. Genset off.';
       } else {
-        var lead = cloud < 0.8 ? 'Cloud passing. ' : '';
-        say = lead + (disOn && genOn ? 'Saphira Core, battery and genset share the load.'
-          : disOn ? 'Saphira Core and the battery share the load. Genset off.'
-          : 'Saphira Core and the genset share the load.');
+        var lead = cloud < 0.8 ? 'Cloud passing. ' : peak ? 'Peak load. ' : '';
+        var third = impOn ? 'grid' : 'genset';
+        say = lead + (disOn && (genOn || impOn) ? 'Saphira Core, battery and ' + third + ' share the load.'
+          : disOn ? (peak ? 'The battery covers what Saphira Core cannot. Genset off.' : 'Saphira Core and the battery share the load. Genset off.')
+          : 'Saphira Core and the ' + third + ' share the load.');
       }
       setText(sayEl, say);
       var v = Math.round(t / DT);
@@ -276,13 +355,19 @@
     function setPreset(k) {
       if (!PRESETS[k]) return;
       preset = k; sim = sims[k];
+      var p = PRESETS[k];
       chips.forEach(function(c) { setAttr(c, 'aria-pressed', c.getAttribute('data-preset') === k); });
-      setText(descEl, PRESETS[k].desc);
+      setText(descEl, p.desc);
+      setAttr(root, 'data-grid', p.grid ? 1 : 0);
+      if (outageEl) {
+        if (p.grid) {
+          outageEl.style.left = (p.outage[0] / 24 * 100) + '%';
+          outageEl.style.width = ((p.outage[1] - p.outage[0]) / 24 * 100) + '%';
+        }
+        outageEl.hidden = !p.grid;
+      }
       drawChart(); render();
     }
-    chips.forEach(function(c) {
-      c.addEventListener('click', function() { setPreset(c.getAttribute('data-preset')); });
-    });
     playBtn.addEventListener('click', function() { setPlaying(!playing); });
     range.addEventListener('input', function() {
       if (playing) setPlaying(false);

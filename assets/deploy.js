@@ -3,16 +3,18 @@
    (assets/site.js loads this file on demand).
 
    Sequence: first setup (transport, ground preparation, rail alignment), the
-   field extending out of the container gable by gable, then a loop that shows
-   the wind sensor retracting the field and extending it again.
+   field extending out of the container gable by gable, then the daily
+   operations loop: the field retracts and extends again, triggered in turn by
+   the wind sensor, a schedule and the weather forecast.
 
    Hooks on the canvas element:
      data-autoplay  play on a timer at every width (without it, wide screens
                     scroll-scrub the setup and narrow screens play on a timer)
      data-labels    JSON array overriding the readout captions, by index:
                     0 transport, 1 ground prep, 2 rail alignment, 3 extending,
-                    4 extended, 5 wind rising, 6 retracting, 7 secured,
-                    8 extending again
+                    4 extended; then four per retraction trigger (announce,
+                    retracting, secured, extending): 5-8 wind sensor,
+                    9-12 schedule, 13-16 weather forecast
    Step buttons (.deploy-step[data-step]) and .deploy-progress-fill are driven
    as before. With prefers-reduced-motion a static frame is drawn instead. */
 (function() {
@@ -38,21 +40,41 @@
     'Rail alignment · laser-guided',
     'Extending',
     'Field extended · 134 kWp nominal',
+    // wind sensor
     'Wind rising · sensor monitoring',
     'Wind threshold reached — retracting',
-    'Field secured · inside the container',
-    'Wind below threshold — extending'
+    'Field secured',
+    'Wind below threshold — extending',
+    // schedule
+    'Scheduled retraction — 20:00',
+    'Scheduled retraction — retracting',
+    'Field secured overnight',
+    'Scheduled extension — 06:00',
+    // weather forecast
+    'Forecast: snow expected',
+    'Forecast: snow — retracting',
+    'Field secured',
+    'Forecast clear — extending'
   ];
+  var AUTO = 'Automatic · about 25 min in real time';
   var SUBS = [
-    'First setup · about 8 h with a crew of four',
-    'First setup · no concrete foundation',
-    'First setup · rails on strip supports',
+    'One-time · about 8 h with a crew of four',
+    'One-time · no concrete foundation',
+    'One-time · rails on strip supports',
     'Time-lapse · about 25 min in real time',
-    'Wind sensor active',
-    'Wind sensor active',
-    'Automatic · about 25 min in real time',
-    'Extends again once the wind allows',
-    'Automatic · about 25 min in real time'
+    'Retracts by wind sensor, schedule or forecast',
+    'Trigger: wind sensor · live threshold',
+    AUTO,
+    'Trigger: wind sensor · extends once the wind allows',
+    AUTO,
+    'Trigger: schedule · vandalism and theft protection',
+    AUTO,
+    'Trigger: schedule · locked inside the container',
+    AUTO,
+    'Trigger: weather forecast · storm or snow',
+    AUTO,
+    'Trigger: weather forecast · no snow load on the field',
+    AUTO
   ];
   try {
     var custom = JSON.parse(canvas.getAttribute('data-labels') || 'null');
@@ -74,24 +96,34 @@
       '<polyline class="dr-mark-accent" points="67.5,30.7 83.4,26.2"/>' +
       '<polyline points="83.4,26.2 105.5,32.3"/>' +
     '</svg>' +
-    '<div class="dr-body"><div class="dr-line"><span class="dr-text"></span><span class="dr-count"></span></div>' +
+    '<div class="dr-body"><div class="dr-line"><span class="dr-tag"></span><span class="dr-text"></span><span class="dr-count"></span></div>' +
     '<div class="dr-sub"></div></div>';
   if (stage) stage.appendChild(readout);
   var drText = readout.querySelector('.dr-text');
   var drCount = readout.querySelector('.dr-count');
   var drSub = readout.querySelector('.dr-sub');
-  var lastText = null, lastCount = null, lastSub = null, lastState = null;
-  function setReadout(idx, count, state) {
+  var drTag = readout.querySelector('.dr-tag');
+  var phaseEls = Array.prototype.slice.call(document.querySelectorAll('.deploy-phase'));
+  var lastText = null, lastCount = null, lastSub = null, lastState = null, lastTag = null;
+  function setReadout(idx, count, state, tag) {
     var t = LABELS[idx] || '', s = SUBS[idx] || '';
     var c = count == null ? '' : ' · ' + Math.round(count / SEGMENTS * 100) + ' %';
     if (t !== lastText) { drText.textContent = t; lastText = t; }
     if (c !== lastCount) { drCount.textContent = c; lastCount = c; }
     if (s !== lastSub) { drSub.textContent = s; lastSub = s; }
     if (state !== lastState) { readout.setAttribute('data-state', state); lastState = state; }
+    if (tag !== lastTag) {
+      lastTag = tag;
+      drTag.textContent = tag;
+      readout.setAttribute('data-phase', tag.toLowerCase());
+      phaseEls.forEach(function(el) {
+        el.classList.toggle('is-current', el.classList.contains(tag === 'Setup' ? 'phase-1' : 'phase-2'));
+      });
+    }
   }
   if (!canvas.hasAttribute('aria-label')) {
     canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', 'Animation: the container is set down, the solar field extends out of it on rails, retracts automatically when the wind sensor reaches its threshold, and extends again.');
+    canvas.setAttribute('aria-label', 'Animation: the container is set down, the solar field extends out of it on rails, then retracts and extends again in daily operation, triggered by the wind sensor, a schedule or the weather forecast.');
   }
 
   // ── Sizing ──
@@ -157,7 +189,7 @@
   // ── Timeline ──
   // Setup plays once (steps 0→4), then the wind cycle loops.
   var SETUP_A = 5600, SETUP_B = 5200, SETUP_MS = SETUP_A + SETUP_B;
-  var CY_OP = 3600, CY_GUST = 1500, CY_RETRACT = 3800, CY_SECURED = 2800, CY_EXTEND = 4600;
+  var CY_OP = 2800, CY_GUST = 1700, CY_RETRACT = 3400, CY_SECURED = 2600, CY_EXTEND = 3800;
   var CYCLE_MS = CY_OP + CY_GUST + CY_RETRACT + CY_SECURED + CY_EXTEND;
   var HOLD_MS = 3500;
   var tl = 0;          // timeline position in ms (timer mode)
@@ -172,23 +204,31 @@
     return 3 + ease(Math.min(1, (t - SETUP_A) / SETUP_B));
   }
   function stepToTl(s) { return s >= 4 ? SETUP_MS : s >= 3 ? SETUP_A : (s / 3) * SETUP_A; }
-  // Wind cycle → { ext: field extension 0..1, wind: 0..1, door: 0..1, phase: label index }
+  // Operations loop. Each pass uses the next retraction trigger:
+  //   0 wind sensor, 1 schedule (evening), 2 weather forecast (snow).
+  // → { ext: field extension 0..1, door: 0..1, stage: 0 operating / 1 announce /
+  //     2 retracting / 3 secured / 4 extending, trig, fx: effect strength 0..1 }
   function cycleState(ct) {
-    var t = ct % CYCLE_MS;
-    if (t < CY_OP) return { ext: 1, wind: 0, door: 1, phase: 4 };
+    var trig = Math.floor(ct / CYCLE_MS) % 3, t = ct % CYCLE_MS;
+    function st(stage, ext, door, fx) {
+      return { ext: ext, door: door, stage: stage, trig: trig, fx: fx,
+               wind: trig === 0 ? fx : 0, dusk: trig === 1 ? fx : 0, snow: trig === 2 ? fx : 0,
+               phase: stage === 0 ? 4 : 5 + trig * 4 + (stage - 1) };
+    }
+    if (t < CY_OP) return st(0, 1, 1, 0);
     t -= CY_OP;
-    if (t < CY_GUST) return { ext: 1, wind: ease(t / CY_GUST), door: 1, phase: 5 };
+    if (t < CY_GUST) return st(1, 1, 1, ease(t / CY_GUST) * (trig === 2 ? 0.35 : 1));
     t -= CY_GUST;
-    if (t < CY_RETRACT) return { ext: 1 - ease(t / CY_RETRACT), wind: 1, door: 1, phase: 6 };
+    if (t < CY_RETRACT) { var r = t / CY_RETRACT; return st(2, 1 - ease(r), 1, trig === 2 ? 0.35 + 0.65 * r : 1); }
     t -= CY_RETRACT;
     if (t < CY_SECURED) {
       var f = t / CY_SECURED;
       var door = f < 0.22 ? 1 - f / 0.22 : f > 0.80 ? (f - 0.80) / 0.20 : 0;
-      return { ext: 0, wind: 1 - 0.85 * ease(Math.min(1, f / 0.85)), door: door, phase: 7 };
+      return st(3, 0, door, 1 - 0.85 * ease(Math.max(0, (f - 0.45) / 0.55)));
     }
     t -= CY_SECURED;
     var g = t / CY_EXTEND;
-    return { ext: ease(g), wind: 0.15 * (1 - Math.min(1, g * 3)), door: 1, phase: 8 };
+    return st(4, ease(g), 1, 0.15 * (1 - Math.min(1, g * 3)));
   }
 
   stepBtns.forEach(function(btn) {
@@ -209,7 +249,7 @@
 
   // ── 3D isometric deployment scene (ported from deploy_3d.html) ──
   var C_W = 0.96, C_LEN = 0.85, C_H = 1.40;   // 20ft HC 20'x8'x9'6" → length(2*C_W):width(C_LEN):height ≈ 2.5:1:1.19
-  var ARR_W = 0.86;
+  var ARR_W = 0.68;   // field half-width: four modules across, narrower than the container's side opening (C_W)
 
   function makeScene() {
     var k = Math.min(1, H / (W * (9/40)));   // only shrink on extremely flat stages; scene tuned to fill the wide homepage stage
@@ -407,18 +447,24 @@
     [-0.85*ARR_W,0.85*ARR_W].forEach(function(bb){ line(S.P(0,bb,0), S.P(maxA,bb,0)); });
   }
   // ── PV field: a concertina of gables on the rails ──
-  // Each gable is two slopes of constant length hinged at the ridge. Folded,
+  // 200 modules in 25 gables: four modules side by side on each of the two
+  // slopes. A slope has constant length and is hinged at the ridge. Folded,
   // the slopes stand almost upright inside the container; pulled out along
-  // the rails they open to a 15° pitch. Width across the rails never changes.
-  var TPA = 2;                                  // gables per ground unit
-  var GABLE_U = 1 / TPA, GABLE_D0 = GABLE_U / 2;
-  var SLOPE_L = GABLE_D0 / Math.cos(15 * Math.PI / 180);
+  // the rails they open into a gable. The field is narrower than the
+  // container's side opening, and its width never changes.
+  var GABLES = 25;
+  var PITCH = 31 * Math.PI / 180;               // drawn pitch; the row is foreshortened, so steeper than nominal to read as on site
   var A2H = 1.386;                              // ground unit → height unit (container: 0.85 ≙ 2.44 m, 1.40 ≙ 2.90 m)
-  var BASE_H = 0.09;                            // module lower edge above the rails
+  var BASE_H = 0.11;                            // module lower edge above the rails
   var MOUTH_A = -0.24;                          // where the field leaves the container
+  var GABLE_U, GABLE_D0, SLOPE_L;
+  function gableDims() {
+    GABLE_U = S.N / GABLES; GABLE_D0 = GABLE_U * 0.46;   // small valley gap between gables
+    SLOPE_L = GABLE_D0 / Math.cos(PITCH);
+  }
 
   function drawGable(a, t) {
-    var d = GABLE_D0 * (0.10 + 0.90 * t);
+    var d = GABLE_D0 * (0.12 + 0.88 * t);
     var hgt = Math.sqrt(Math.max(0, SLOPE_L * SLOPE_L - d * d)) * A2H;
     function PT(da, b, h) { return S.P(a + da, b * ARR_W, BASE_H + h); }
     var bl = PT(-d, -1, 0), br = PT(-d, 1, 0), fl = PT(d, -1, 0), fr = PT(d, 1, 0), rl = PT(0, -1, hgt), rr = PT(0, 1, hgt);
@@ -434,25 +480,29 @@
     ctx.fillStyle = '#2a4f80'; ctx.strokeStyle = 'rgba(242,198,61,' + (edge + 0.2) + ')';
     poly([fl, fr, rr, rl]); ctx.fill(); ctx.stroke();
     if (t > 0.5) {
-      // module seam: two modules side by side on each slope
-      ctx.strokeStyle = 'rgba(190,212,245,' + (0.34 * t) + ')'; ctx.lineWidth = 0.5 * dpr;
-      line(PT(d, 0, 0), PT(0, 0, hgt));
-      ctx.strokeStyle = 'rgba(190,212,245,' + (0.18 * t) + ')';
-      line(PT(-d, 0, 0), PT(0, 0, hgt));
+      // module seams: four modules side by side on each slope
+      ctx.lineWidth = 0.5 * dpr;
+      for (var m = -0.5; m <= 0.5; m += 0.5) {
+        ctx.strokeStyle = 'rgba(190,212,245,' + (0.38 * t) + ')';
+        line(PT(d, m, 0), PT(0, m, hgt));
+        ctx.strokeStyle = 'rgba(190,212,245,' + (0.18 * t) + ')';
+        line(PT(-d, m, 0), PT(0, m, hgt));
+      }
     }
     // ridge
     ctx.strokeStyle = 'rgba(242,198,61,' + (0.55 + 0.35 * t) + ')'; ctx.lineWidth = 0.9 * dpr;
     line(rl, rr);
   }
   function drawModules(ext) {
-    var NT = S.N * TPA, e = clamp01(ext) * NT, k = Math.min(NT, Math.floor(e + 1e-6)), sub = e - k;
+    gableDims();
+    var NT = GABLES, e = clamp01(ext) * NT, k = Math.min(NT, Math.floor(e + 1e-6)), sub = e - k;
     var lead = MOUTH_A;
     if (k < NT && sub > 0.02) {
-      var dk = GABLE_D0 * (0.10 + 0.90 * sub);
+      var dk = GABLE_D0 * (0.12 + 0.88 * sub);
       drawGable(MOUTH_A + dk, sub);
       lead = MOUTH_A + 2 * dk;
     }
-    for (var i = k - 1; i >= 0; i--) drawGable(lead + (k - 1 - i) * GABLE_U + GABLE_D0, 1);
+    for (var i = k - 1; i >= 0; i--) drawGable(lead + (k - 1 - i) * GABLE_U + GABLE_U / 2, 1);
     // carriage at the head of the field, running on the rails
     if (e > 0.05) {
       var head = lead + k * GABLE_U;
@@ -525,6 +575,32 @@
     ctx.restore();
   }
 
+  // Evening (scheduled retraction): a few stars fade in while the sun fades out.
+  function drawStars(a) {
+    if (a <= 0.02) return;
+    ctx.fillStyle = '#F7F7F5';
+    for (var i = 0; i < 26; i++) {
+      ctx.globalAlpha = a * (0.25 + 0.6 * rnd(i + 70));
+      var r = (0.5 + 0.7 * rnd(i + 90)) * dpr;
+      ctx.beginPath(); ctx.arc((0.30 + 0.68 * rnd(i + 50)) * W, (0.04 + 0.30 * rnd(i + 60)) * H, r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  // Snow (forecast retraction).
+  function drawSnow(a) {
+    if (a <= 0.02) return;
+    ctx.fillStyle = '#F7F7F5';
+    var n = narrow ? 40 : 90;
+    for (var i = 0; i < n; i++) {
+      var sp = 0.00006 + 0.00008 * rnd(i + 7);
+      var y = ((rnd(i + 13) + clock * sp) % 1) * H;
+      var x = ((rnd(i + 29) + 1 + 0.04 * Math.sin(clock * 0.0006 + i)) % 1) * W;
+      ctx.globalAlpha = a * (0.25 + 0.55 * rnd(i + 41));
+      ctx.beginPath(); ctx.arc(x, y, (0.7 + 1.0 * rnd(i + 3)) * dpr, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
   function drawBrackets() {
     ctx.strokeStyle = 'rgba(242,198,61,0.5)';
     ctx.lineWidth = 1 * dpr;
@@ -565,12 +641,13 @@
       if (hookAlpha > 0.01) { var midA = -0.32 - C_LEN / 2; var tc = S.P(midA, 0, C_H); drawCraneHook({ x: tc.x + ctp.x, y: tc.y + ctp.y - liftPx }, hookAlpha); }
     }
     var wind = cyc ? cyc.wind : 0;
-    drawSensor(liftPx, wind, clamp01((stepCont - 2.2) / 0.5), cyc && (cyc.phase === 6 || cyc.phase === 5) ? wind : 0);
+    drawSensor(liftPx, wind, clamp01((stepCont - 2.2) / 0.5), cyc && cyc.trig === 0 && (cyc.stage === 1 || cyc.stage === 2) ? wind : 0);
     if (supportT > 0) drawSupports(supportT);
     if (railT > 0) drawRails(railT);
     if (moduleT > 0) drawModules(moduleT);
-    drawEnergyGlow(clamp01((moduleT - 0.9) / 0.1) * (1 - wind));
+    drawEnergyGlow(clamp01((moduleT - 0.9) / 0.1) * (cyc ? 1 - cyc.fx : 1));
     drawWind(wind);
+    if (cyc) drawSnow(cyc.snow);
   }
 
   // ── Frame ──
@@ -592,18 +669,19 @@
     setActiveStep(shown);
     var count = Math.round(ext * SEGMENTS);
     if (cyc) {
-      setReadout(cyc.phase, (cyc.phase === 6 || cyc.phase === 8) ? count : null,
-        cyc.phase === 5 || cyc.phase === 6 ? 'alert' : cyc.phase === 7 ? 'secured' : 'ok');
+      setReadout(cyc.phase, (cyc.stage === 2 || cyc.stage === 4) ? count : null,
+        cyc.stage === 1 || cyc.stage === 2 ? 'alert' : cyc.stage === 3 ? 'secured' : 'ok', 'Operations');
     } else {
       var idx = Math.max(0, Math.min(maxStep, Math.floor(step + 0.001)));
-      setReadout(idx, idx === 3 ? count : null, 'ok');
+      setReadout(idx, idx === 3 ? count : null, 'ok', idx >= 3 ? 'Operations' : 'Setup');
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.save();
-    if (cyc && cyc.wind > 0) ctx.globalAlpha = 1 - 0.45 * cyc.wind;
+    if (cyc) ctx.globalAlpha = Math.max(0.06, 1 - 0.45 * cyc.wind - 0.94 * cyc.dusk - 0.7 * cyc.snow);
     drawSun();
     ctx.restore();
+    if (cyc) drawStars(cyc.dusk);
     drawGroundGrid();
     drawSceneContent(step, cyc);
     drawBrackets();

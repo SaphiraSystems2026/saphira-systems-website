@@ -344,7 +344,7 @@
         </div>
       </div>
 
-      <div class="hy" data-hy data-sun="night">
+      <div class="hy" data-hy data-presets="off-grid,grid" data-preset="off-grid" data-grid="0" data-sun="night">
         <div class="hy-head">
           <div class="hy-title">
             <svg class="hy-mark" viewBox="5 7 102 28" aria-hidden="true"><polyline points="7.4,32.3 11.7,10.1 17.2,32.3 39.4,26.2 61.5,32.3 67.5,30.7"/><polyline class="hy-mark-accent" points="67.5,30.7 83.4,26.2"/><polyline points="83.4,26.2 105.5,32.3"/></svg>
@@ -359,13 +359,12 @@
           </div>
         </div>
 
-        <div class="hy-presets" role="group" aria-label="Example site">
-          <span class="hy-presets-label">Example site</span>
-          <button class="hy-chip" type="button" data-preset="drill" aria-pressed="true">24/7 drilling camp</button>
-          <button class="hy-chip" type="button" data-preset="relief" aria-pressed="false">Relief camp</button>
-          <button class="hy-chip" type="button" data-preset="pump" aria-pressed="false">Pump station</button>
+        <div class="hy-presets" role="group" aria-label="Site type">
+          <span class="hy-presets-label">Site type</span>
+          <button class="hy-chip" type="button" data-preset="off-grid" aria-pressed="true">Off-grid site</button>
+          <button class="hy-chip" type="button" data-preset="grid" aria-pressed="false">Grid-connected site</button>
         </div>
-        <p class="hy-desc" data-hy-desc>Constant load day and night. Saphira Core covers part of the day, the battery takes the early evening, the genset runs at night and supports peaks.</p>
+        <p class="hy-desc" data-hy-desc>No grid. Saphira Core carries the daytime load and charges the battery, the battery covers peaks and the evening, the genset covers only what sun and battery cannot.</p>
 
         <div class="hy-grid">
           <div class="hy-node hy-n-core" data-node="core" data-state="off">
@@ -398,10 +397,21 @@
           </div>
           <div class="hy-lane hy-l-gen" data-lane="gen" data-level="0" aria-hidden="true"></div>
 
-          <div class="hy-bus hy-bus-a" aria-hidden="true"></div>
-          <div class="hy-bus hy-bus-b" aria-hidden="true"></div>
-          <div class="hy-bus hy-bus-c" aria-hidden="true"></div>
-          <div class="hy-bus hy-bus-d" aria-hidden="true"></div>
+          <div class="hy-node hy-n-grid" data-node="grid" data-state="off">
+            <div class="hy-node-top">
+              <svg class="hy-glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 27 L14 6 H18 L21 27"/><path d="M8 11 H24 M10 16 H22"/><path d="M12.4 21 L20.3 16 M19.6 21 L11.7 16"/></svg>
+              <div><div class="hy-node-name">Grid</div><div class="hy-node-meta">Utility connection</div></div>
+            </div>
+            <div class="hy-node-status" data-status>Connected. No exchange.</div>
+            <div class="hy-meter" aria-hidden="true"><span data-meter></span></div>
+          </div>
+          <div class="hy-lane hy-l-grid" data-lane="grid" data-level="0" aria-hidden="true"></div>
+
+          <div class="hy-bus hy-bus-a" data-bus="a" aria-hidden="true"></div>
+          <div class="hy-bus hy-bus-b" data-bus="b" aria-hidden="true"></div>
+          <div class="hy-bus hy-bus-c" data-bus="c" aria-hidden="true"></div>
+          <div class="hy-bus hy-bus-g" data-bus="g" aria-hidden="true"></div>
+          <div class="hy-bus hy-bus-d" data-bus="d" aria-hidden="true"></div>
 
           <div class="hy-lane hy-l-load" data-lane="load" data-level="0" aria-hidden="true"></div>
           <div class="hy-node hy-n-load" data-node="load" data-state="on">
@@ -412,7 +422,7 @@
             <div class="hy-node-status" data-status>Constant demand, day and night.</div>
             <div class="hy-meter" aria-hidden="true"><span data-meter></span></div>
             <div class="hy-mix-label">Supplied by</div>
-            <div class="hy-mix" aria-hidden="true"><span class="m-core" data-mix="core"></span><span class="m-batt" data-mix="batt"></span><span class="m-gen" data-mix="gen"></span></div>
+            <div class="hy-mix" aria-hidden="true"><span class="m-core" data-mix="core"></span><span class="m-batt" data-mix="batt"></span><span class="m-gen" data-mix="gen"></span><span class="m-grid" data-mix="grid"></span></div>
           </div>
         </div>
 
@@ -429,11 +439,14 @@
           <div class="hy-chart">
             <svg viewBox="0 0 96 100" preserveAspectRatio="none" role="img" aria-label="Which source carries the site load over 24 hours, shown as relative shares without values.">
               <path class="a-gen" data-area="gen"/>
+              <path class="a-imp" data-area="imp"/>
               <path class="a-batt" data-area="batt"/>
               <path class="a-core" data-area="core"/>
               <path class="a-chg" data-area="chg"/>
+              <path class="a-exp" data-area="exp"/>
               <path class="a-load" data-area="load"/>
             </svg>
+            <div class="hy-outage" data-hy-outage aria-hidden="true" hidden><span>Outage</span></div>
             <div class="hy-playhead" data-hy-playhead aria-hidden="true"></div>
             <input class="hy-range" data-hy-range type="range" min="0" max="96" step="1" value="20" aria-label="Time of day">
           </div>
@@ -442,7 +455,9 @@
             <span><i class="k-core"></i>Saphira Core</span>
             <span><i class="k-batt"></i>Battery</span>
             <span><i class="k-gen"></i>Diesel genset</span>
+            <span class="hy-grid-only"><i class="k-imp"></i>Grid import</span>
             <span><i class="k-chg"></i>Surplus into battery</span>
+            <span class="hy-grid-only"><i class="k-exp"></i>Surplus to grid</span>
             <span><i class="k-load"></i>Site load</span>
           </div>
         </div>

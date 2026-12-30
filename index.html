@@ -1961,6 +1961,14 @@
   .deploy-readout .dr-mark .dr-mark-accent { stroke: var(--accent); }
   .deploy-readout .dr-line { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--text); line-height: 1.4; }
   .deploy-readout .dr-count { color: var(--accent); }
+  .deploy-readout .dr-tag {
+    display: inline-block; margin-right: 9px; padding: 1px 6px;
+    font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-dim); border: 1px solid var(--line-strong); vertical-align: 1px;
+  }
+  .deploy-readout[data-phase="operations"] .dr-tag { color: var(--accent); border-color: rgba(242, 198, 61, 0.55); }
+  .deploy-phase .phase-tag { opacity: 0.55; transition: opacity 0.3s; }
+  .deploy-phase.is-current .phase-tag { opacity: 1; }
   .deploy-readout .dr-sub { font-size: 10.5px; letter-spacing: 0.04em; color: var(--text-faint); line-height: 1.4; margin-top: 1px; }
   .deploy-readout[data-state="alert"] { border-color: rgba(242, 198, 61, 0.55); }
   .deploy-readout[data-state="alert"] .dr-text { color: var(--accent); }
@@ -1969,6 +1977,7 @@
     .deploy-readout .dr-mark { width: 22px; height: 7px; margin-top: 3px; }
     .deploy-readout .dr-line { font-size: 10px; letter-spacing: 0.02em; }
     .deploy-readout .dr-sub { display: none; }
+    .deploy-readout .dr-tag { font-size: 8px; padding: 0 4px; margin-right: 6px; letter-spacing: 0.1em; }
   }
   /* The 32:9 cinematic strip is only ~94px tall on a phone — too short for the
      86px container drawing, so the "SAPHIRA CORE" / stage labels collided with
@@ -4064,8 +4073,8 @@
 
           <div class="deploy-phase phase-2">
             <div class="phase-header">
-              <div class="phase-tag">Phase 02 — Extend / retract</div>
-              <div class="phase-summary">~25 min · automated · same site</div>
+              <div class="phase-tag">Phase 02 — Operations</div>
+              <div class="phase-summary">Extend / retract ~25 min · by schedule, forecast or wind sensor</div>
             </div>
             <div class="phase-steps">
               <button class="deploy-step" data-step="3">
