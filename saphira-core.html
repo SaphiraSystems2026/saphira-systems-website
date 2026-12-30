@@ -64,6 +64,25 @@
   .uc-page .uc-visual { margin-top: 72px; position: relative; border: 1px solid var(--line); overflow: hidden; }
   .uc-page .uc-visual img { display: block; width: 100%; height: auto; }
   .uc-page #map-section { min-height: 0; }
+  .uc-page .uc-hero-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 56px; align-items: center; margin-top: 8px; }
+  .uc-page .uc-hero-grid .uc-lede, .uc-page .uc-hero-grid .uc-visual { margin-top: 0; }
+  .uc-page .uc-hero-grid + .spec-bar { margin-top: 56px; }
+  .uc-page .uc-hero-text .uc-lede { margin-top: 28px; }
+  .uc-page .uc-hero-text h1 { font-size: clamp(40px, 5vw, 76px); }
+  @media (max-width: 900px) { .uc-page .uc-hero-grid { grid-template-columns: 1fr; gap: 32px; } }
+  .uc-page .pvc-row.c4 { grid-template-columns: minmax(0,.9fr) repeat(3, minmax(0,1fr)); }
+  .uc-page .pvc-row.c4 .pvc-col { padding: 20px 24px; }
+  .uc-page .pvc-row.c4 .pvc-col.crit { color: var(--text-dim); font-size: 13px; border-right: 1px solid var(--line); }
+  .uc-page .pvc-row.c4 .pvc-col.trad { color: var(--text-faint); }
+  .uc-page .pvc-row.pvc-head.c4 .pvc-col.crit { color: var(--text-faint); }
+  .uc-page .pvc-note { margin-top: 28px; font-size: 16px; max-width: 70ch; }
+  @media (max-width: 700px) {
+    .uc-page .pvc-row.c4 { grid-template-columns: 1fr; padding: 8px 0; }
+    .uc-page .pvc-row.pvc-head.c4 { display: none; }
+    .uc-page .pvc-row.c4 .pvc-col, .uc-page .pvc-row.c4 .pvc-col.crit { border-right: 0; padding: 6px 20px; }
+    .uc-page .pvc-row.c4 .pvc-col.crit { color: var(--text); font-weight: 600; font-size: 14px; padding-top: 12px; }
+    .uc-page .pvc-row.c4 .pvc-col[data-l]::before { content: attr(data-l); display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 2px; }
+  }
 </style>
 
 <script type="application/ld+json">
@@ -240,14 +259,18 @@
   <div class="section-num"><span>/01</span> &nbsp;&nbsp; SAPHIRA CORE</div>
   <div class="container">
     <div class="label label-with-line reveal in">Saphira Core &mdash; Powered by Sun2Fold</div>
+    <div class="uc-hero-grid">
+      <div class="uc-hero-text">
     <h1 class="reveal in d1">134&nbsp;kWp. <span class="accent">One container<span class="dot">.</span></span></h1>
     <p class="body-text uc-lede reveal in d2">A relocatable solar power system that arrives in one 20&nbsp;ft HC container, extends to a field of about 130&nbsp;m, and retracts again when the weather turns or the operation moves on.</p>
+      </div>
 
     <div class="uc-visual reveal d2">
       <picture>
         <source srcset="/saphira-core-site.webp" type="image/webp">
         <img src="/saphira-core-site.jpg" alt="Saphira Core container with the solar field fully extended on site" width="2610" height="1740" loading="eager" decoding="async">
       </picture>
+    </div>
     </div>
     <div class="spec-bar reveal">
       <div class="spec-tile">
@@ -612,35 +635,60 @@
   <div class="container">
     <div class="pv-compare reveal">
       <div class="pv-compare-header">
-        <div class="label label-with-line" data-i18n="deploy.cmpLabel">Direct comparison</div>
-        <h3 data-i18n="deploy.cmpH3" data-i18n-html>Saphira Core <span class="accent">vs.</span> conventional solar</h3>
+        <div class="label label-with-line">Direct comparison</div>
+        <h3>Saphira Core, a diesel genset <span class="accent">and</span> conventional solar</h3>
       </div>
       <div class="pv-compare-table">
-        <div class="pvc-row pvc-head">
-          <div class="pvc-col trad" data-i18n="deploy.r0a">Traditional PV</div>
-          <div class="pvc-col saph">SAPHIRA CORE</div>
+        <div class="pvc-row pvc-head c4">
+          <div class="pvc-col crit"></div>
+          <div class="pvc-col trad">Diesel genset</div>
+          <div class="pvc-col trad">Conventional solar</div>
+          <div class="pvc-col saph">Saphira Core</div>
         </div>
-        <div class="pvc-row">
-          <div class="pvc-col trad" data-i18n="deploy.r1a">Months to deploy</div>
-          <div class="pvc-col saph" data-i18n="deploy.r1b" data-i18n-html>&lt;1&nbsp;day</div>
+        <div class="pvc-row c4">
+          <div class="pvc-col crit">Power available</div>
+          <div class="pvc-col trad" data-l="Diesel genset">On demand, day and night</div>
+          <div class="pvc-col trad" data-l="Conventional solar">Daytime only</div>
+          <div class="pvc-col saph" data-l="Saphira Core">Daytime; into evening and night with a battery</div>
         </div>
-        <div class="pvc-row">
-          <div class="pvc-col trad">Fixed in place</div>
-          <div class="pvc-col saph">Retracts into the container</div>
+        <div class="pvc-row c4">
+          <div class="pvc-col crit">Fuel on site</div>
+          <div class="pvc-col trad" data-l="Diesel genset">Continuous supply and logistics</div>
+          <div class="pvc-col trad" data-l="Conventional solar">None</div>
+          <div class="pvc-col saph" data-l="Saphira Core">None</div>
         </div>
-        <div class="pvc-row">
-          <div class="pvc-col trad" data-i18n="deploy.r3a">Civil works required</div>
-          <div class="pvc-col saph" data-i18n="deploy.r3b">Minimal</div>
+        <div class="pvc-row c4">
+          <div class="pvc-col crit">Time to power</div>
+          <div class="pvc-col trad" data-l="Diesel genset">Hours</div>
+          <div class="pvc-col trad" data-l="Conventional solar">Months of planning and construction</div>
+          <div class="pvc-col saph" data-l="Saphira Core">About 8&nbsp;h first setup, crew of four</div>
         </div>
-        <div class="pvc-row">
-          <div class="pvc-col trad" data-i18n="deploy.r4a">Difficult to relocate</div>
-          <div class="pvc-col saph" data-i18n="deploy.r4b">Fully relocatable</div>
+        <div class="pvc-row c4">
+          <div class="pvc-col crit">Groundworks</div>
+          <div class="pvc-col trad" data-l="Diesel genset">Minimal</div>
+          <div class="pvc-col trad" data-l="Conventional solar">Foundations, fencing, trenching</div>
+          <div class="pvc-col saph" data-l="Saphira Core">No concrete foundation</div>
         </div>
-        <div class="pvc-row">
-          <div class="pvc-col trad" data-i18n="deploy.r5a" data-i18n-html>Grid dependent</div>
-          <div class="pvc-col saph" data-i18n="deploy.r5b" data-i18n-html>Off-grid capable</div>
+        <div class="pvc-row c4">
+          <div class="pvc-col crit">Moving to the next site</div>
+          <div class="pvc-col trad" data-l="Diesel genset">Straightforward</div>
+          <div class="pvc-col trad" data-l="Conventional solar">Not practical</div>
+          <div class="pvc-col saph" data-l="Saphira Core">Relocatable &mdash; nothing left behind</div>
+        </div>
+        <div class="pvc-row c4">
+          <div class="pvc-col crit">Storm and hail</div>
+          <div class="pvc-col trad" data-l="Diesel genset">&mdash;</div>
+          <div class="pvc-col trad" data-l="Conventional solar">Exposed</div>
+          <div class="pvc-col saph" data-l="Saphira Core">Retracts automatically on high wind</div>
+        </div>
+        <div class="pvc-row c4">
+          <div class="pvc-col crit">Noise and exhaust</div>
+          <div class="pvc-col trad" data-l="Diesel genset">Yes</div>
+          <div class="pvc-col trad" data-l="Conventional solar">None</div>
+          <div class="pvc-col saph" data-l="Saphira Core">None</div>
         </div>
       </div>
+      <p class="body-text pvc-note">The genset is not the opponent. It stays on site for the hours the sun and a battery cannot cover &mdash; and runs fewer hours.</p>
     </div>
   </div>
 </section>
