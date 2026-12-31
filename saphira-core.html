@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Saphira Core — Deployable 134 kWp Solar Power System in a 20 ft Container | Saphira Systems</title>
-<meta name="description" content="Saphira Core: a relocatable 134 kWp solar power system in one 20 ft HC container. Full specification, hybrid operation with battery, diesel and grid, extend and retract in about 25 minutes." />
+<title>Saphira Core — Mobile Solar Power Plant, 134 kWp in a 20 ft Container | Saphira Systems</title>
+<meta name="description" content="Saphira Core: a mobile, relocatable 134 kWp solar power plant in one 20 ft HC container. Full specification, hybrid operation with battery, diesel and grid, extend and retract in about 25 minutes." />
 <meta name="author" content="Saphira Systems" />
 <meta name="theme-color" content="#17191E" />
 <link rel="canonical" href="https://saphira-systems.at/saphira-core" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Saphira Systems" />
-<meta property="og:title" content="Saphira Core — Deployable Solar Power in a 20 ft Container | Saphira Systems" />
+<meta property="og:title" content="Saphira Core — Mobile Solar Power Plant in a 20 ft Container | Saphira Systems" />
 <meta property="og:description" content="A relocatable 134 kWp solar power system in one 20 ft HC container. Specification, hybrid operation and global yield." />
 <meta property="og:url" content="https://saphira-systems.at/saphira-core" />
 <meta property="og:image" content="https://saphira-systems.at/og-image.jpg" />
@@ -109,14 +109,28 @@
 {
  "@context": "https://schema.org",
  "@type": "Product",
+ "@id": "https://saphira-systems.at/saphira-core#product",
  "name": "Saphira Core",
  "brand": {
   "@type": "Brand",
-  "name": "Saphira Systems"
+  "name": "Saphira Core"
  },
- "category": "Deployable containerised solar power system",
+ "manufacturer": {
+  "@type": "Organization",
+  "name": "Sun2Fold"
+ },
+ "category": "Mobile solar power plant (containerised, relocatable)",
  "url": "https://saphira-systems.at/saphira-core",
- "description": "Relocatable 134 kWp solar power system in one 20 ft High Cube container. The solar field extends to about 130 m and retracts in about 25 minutes at the same site; first setup about 8 hours with four people. Hybrid-ready with external battery, diesel and grid. TÜV Süd tested, CE certified.",
+ "image": "https://saphira-systems.at/saphira-core-site.jpg",
+ "description": "Mobile, relocatable 134 kWp solar power plant in one 20 ft High Cube container, powered by Sun2Fold technology. First setup about 8 hours with a crew of four; the field then extends or retracts in about 25 minutes at the same site. Works alongside diesel gensets, an external battery and the grid. TÜV Süd tested, CE-marked. Sold by Saphira Systems and its local partners.",
+ "offers": {
+  "@type": "Offer",
+  "seller": {
+   "@id": "https://saphira-systems.at/#organization"
+  },
+  "availability": "https://schema.org/PreOrder",
+  "businessFunction": "http://purl.org/goodrelations/v1#Sell"
+ },
  "additionalProperty": [
   {
    "@type": "PropertyValue",
@@ -126,22 +140,22 @@
   {
    "@type": "PropertyValue",
    "name": "PV modules",
-   "value": "200 x 670 Wp bifacial"
+   "value": "200 bifacial, 670 Wp"
   },
   {
    "@type": "PropertyValue",
-   "name": "Extended length",
-   "value": "approx. 130 m"
+   "name": "Extended field",
+   "value": "approx. 130 m x 6.1 m"
   },
   {
    "@type": "PropertyValue",
    "name": "Site area",
-   "value": "approx. 800 m2"
+   "value": "approx. 130 m x 8 m"
   },
   {
    "@type": "PropertyValue",
    "name": "First setup",
-   "value": "approx. 8 h, 4 people"
+   "value": "approx. 8 h, crew of four, no concrete foundation"
   },
   {
    "@type": "PropertyValue",
@@ -151,7 +165,7 @@
   {
    "@type": "PropertyValue",
    "name": "Operating temperature",
-   "value": "-30 C to +70 C"
+   "value": "-30 °C to +70 °C"
   },
   {
    "@type": "PropertyValue",
@@ -160,8 +174,13 @@
   },
   {
    "@type": "PropertyValue",
-   "name": "Certification",
-   "value": "TUV Sud tested, CE certified"
+   "name": "Battery",
+   "value": "external, not in the container"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Conformity",
+   "value": "TÜV Süd tested, CE-marked"
   }
  ]
 }
@@ -240,16 +259,15 @@
     </svg>
     <div class="nav-name">SAPHIRA<span class="systems">SYSTEMS</span><span class="dot">.</span></div>
   </a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="nav-links">
     <li><a href="/saphira-core">Saphira Core</a></li>
-    <li><a href="/#deployment">Deployment</a></li>
-    <li><a href="/#applications">Applications</a></li>
-    <li><a href="/#partnership">Partners</a></li>
-    <li><a href="/#faq">FAQ</a></li>
+    <li><a href="/use-cases">Use cases</a></li>
+    <li><a href="/partners">Partners</a></li>
     <li><a href="/about">About</a></li>
   </ul>
   <div class="nav-right">
-    <a class="nav-cta" href="/#contact">Contact</a>
+    <a class="nav-cta" href="/#contact">Request a site assessment</a>
+    <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
@@ -336,7 +354,7 @@
       <div class="ef-head">
         <div class="ef-tag">Hybrid operation &nbsp;·&nbsp; Saphira Core, battery and genset</div>
         <h3 class="ef-title">Not either/or. <span class="accent">One hybrid system.</span></h3>
-        <p class="ef-sub">Saphira Core works alongside an external battery and the diesel genset already on site. Saphira Core carries the daytime load, the battery shifts surplus into the evening and night, and the genset covers only what sun and battery cannot. The battery sits outside the container, AC- or DC-coupled per project, and is not part of the standard scope &mdash; we can supply it, or integrate with the platform already in use on site.</p>
+        <p class="ef-sub">Saphira Core works alongside an external battery and the diesel genset already on site. Saphira Core carries the daytime load, the battery shifts surplus into the evening and night, and the genset covers only what sun and battery cannot. The battery sits outside the container, AC- or DC-coupled per project, and is not part of the standard scope &mdash; a local partner can supply it, or Saphira Core integrates with the platform already in use on site.</p>
         <div class="ef-capabilities" aria-label="Hybrid capabilities">
           <span class="ef-cap">BESS-ready</span>
           <span class="ef-cap">Parallel diesel</span>
@@ -494,7 +512,7 @@
         </div>
         <div class="pvc-row">
           <div class="pvc-col trad">Extended length</div>
-          <div class="pvc-col saph">About 130&nbsp;m &middot; site area about 800&nbsp;m&sup2; (about 130 &times; 8&nbsp;m)</div>
+          <div class="pvc-col saph">Field about 130 &times; 6.1&nbsp;m &middot; site area about 130 &times; 8&nbsp;m</div>
         </div>
         <div class="pvc-row">
           <div class="pvc-col trad">Container</div>
@@ -538,7 +556,7 @@
         </div>
         <div class="pvc-row">
           <div class="pvc-col trad">Certification</div>
-          <div class="pvc-col saph">T&Uuml;V S&uuml;d tested &middot; CE certified</div>
+          <div class="pvc-col saph">T&Uuml;V S&uuml;d tested &middot; CE-marked</div>
         </div>
         <div class="pvc-row">
           <div class="pvc-col trad">Design life &amp; warranty</div>
@@ -579,8 +597,8 @@
         <div class="pvc-row c4">
           <div class="pvc-col crit">Fuel on site</div>
           <div class="pvc-col trad" data-l="Diesel genset">Continuous supply and logistics</div>
-          <div class="pvc-col trad" data-l="Conventional solar">None</div>
-          <div class="pvc-col saph" data-l="Saphira Core">None</div>
+          <div class="pvc-col trad" data-l="Conventional solar">No fuel for solar generation</div>
+          <div class="pvc-col saph" data-l="Saphira Core">No fuel for solar generation; the genset still needs fuel for the hours it runs</div>
         </div>
         <div class="pvc-row c4">
           <div class="pvc-col crit">Time to power</div>
@@ -609,8 +627,8 @@
         <div class="pvc-row c4">
           <div class="pvc-col crit">Noise and exhaust</div>
           <div class="pvc-col trad" data-l="Diesel genset">Yes</div>
-          <div class="pvc-col trad" data-l="Conventional solar">None</div>
-          <div class="pvc-col saph" data-l="Saphira Core">None</div>
+          <div class="pvc-col trad" data-l="Conventional solar">No exhaust; low noise</div>
+          <div class="pvc-col saph" data-l="Saphira Core">No exhaust from solar generation; low noise</div>
         </div>
       </div>
       <p class="body-text pvc-note">The genset is not the opponent. It stays on site for the hours the sun and a battery cannot cover &mdash; and runs fewer hours.</p>
@@ -756,21 +774,28 @@
         </svg>
         <div class="nav-name">SAPHIRA<span class="systems">SYSTEMS</span><span class="dot">.</span></div>
       </a>
-      <p>Deployable Energy Infrastructure. Saphira Core: containerized, rapidly deployable solar &mdash; operational within hours, not weeks.</p>
+      <p>Saphira Core: a mobile solar power plant &mdash; 134&nbsp;kWp in one 20&nbsp;ft container, powered by Sun2Fold technology. Saphira Systems GmbH, Elixhausen near Salzburg, Austria.</p>
     </div>
     <div class="footer-col">
       <h5>Product</h5>
-      <a href="/#product">Saphira Core</a>
-      <a href="/#applications">Applications</a>
-      <a href="/#deployment">Deployment</a>
-    </div>
-    <div class="footer-col">
-      <h5>Explore</h5>
       <a href="/saphira-core">Saphira Core</a>
+      <a href="/#deployment">How it works</a>
+      <a href="/mobile-solar-power-plant">What is a mobile solar power plant?</a>
     </div>
     <div class="footer-col">
-      <h5>Contact</h5>
-      <a href="/#contact">Contact</a>
+      <h5>Use cases</h5>
+      <a href="/off-grid-power-mining-sites">Mining &amp; exploration</a>
+      <a href="/temporary-solar-power-construction-sites">Construction</a>
+      <a href="/solar-power-agriculture-irrigation">Agriculture</a>
+      <a href="/solar-power-remote-communities-islands">Communities &amp; islands</a>
+      <a href="/solar-power-hurricane-typhoon-regions">Hurricane &amp; typhoon regions</a>
+      <a href="/use-cases">All use cases</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="/about">About</a>
+      <a href="/partners">Partners</a>
+      <a href="/#contact">Site assessment</a>
       <a href="tel:+436604444836">+43 660 444 4836</a>
       <a href="mailto:info@saphira-systems.at">info@saphira-systems.at</a>
       <a href="https://www.linkedin.com/company/saphira-systems" target="_blank" rel="noopener">LinkedIn</a>
@@ -783,12 +808,13 @@
       <span class="legal-sep" aria-hidden="true">·</span>
       <a href="/saphira-systems_imprint.html">Imprint</a>
       <span class="legal-sep" aria-hidden="true">·</span>
-      <a href="/#cookie-settings">Cookie settings</a>
+      <a href="#cookie-settings" data-cookie-settings>Cookie settings</a>
     </span>
     <span>Power. Deployed. Anywhere.</span>
   </div>
 </footer>
 
 <script src="/assets/site.js" defer></script>
+<script src="/assets/nav.js" defer></script>
 </body>
 </html>

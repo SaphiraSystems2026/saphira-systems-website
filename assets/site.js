@@ -407,7 +407,6 @@
     var solarYieldData = [
       { city: 'Antofagasta', country: 'Chile', x: 304.4, y: 315.7, lon: -70.4, lat: -23.65, yield: 2500, role: 'pin' },
       { city: 'Los Angeles', country: 'USA', x: 171.6, y: 155.4, lon: -118.24, lat: 34.05, yield: 1950, role: 'pin' },
-      { city: 'Riyadh', country: 'Saudi Arabia', x: 629.8, y: 181.6, lon: 46.72, lat: 24.63, yield: 2150, role: 'pin' },
       { city: 'Kalgoorlie', country: 'Australia', x: 837.4, y: 335.4, lon: 121.47, lat: -30.75, yield: 2050, role: 'pin' },
       { city: 'Cape Town', country: 'South Africa', x: 551.2, y: 344.2, lon: 18.42, lat: -33.92, yield: 1900, role: 'pin' },
       { city: 'Nairobi', country: 'Kenya', x: 602.3, y: 253.6, lon: 36.82, lat: -1.29, yield: 2050, role: 'pin' },
@@ -435,10 +434,16 @@
     var tooltip = document.getElementById('map-tooltip');
     if (!markersG) return;
 
+    function yieldBand(y) {
+      if (y >= 1900) return 'Very high irradiation · approx. 230–280 MWh/yr per unit';
+      if (y >= 1650) return 'High irradiation · approx. 210–240 MWh/yr per unit';
+      if (y >= 1450) return 'Medium irradiation · approx. 190–215 MWh/yr per unit';
+      return 'Temperate · approx. 150–200 MWh/yr per unit';
+    }
     function showTip(m, evt) {
       tooltip.querySelector('.t-name').textContent = m.city;
       tooltip.querySelector('.t-data').textContent = m.country;
-      tooltip.querySelector('.t-yield').textContent = m.yield.toLocaleString() + ' kWh/kWp/yr';
+      tooltip.querySelector('.t-yield').textContent = yieldBand(m.yield);
       tooltip.classList.add('show');
       if (evt) positionTip(evt);
     }
