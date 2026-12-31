@@ -91,7 +91,8 @@
   .uc-page .about-quote { font-size: clamp(20px, 2vw, 26px); line-height: 1.45; font-weight: 300; color: var(--text); margin: 0; }
   .uc-page .about-name { margin-top: 28px; font-size: 15px; color: var(--text-dim); }
   .uc-page .about-name strong { color: var(--text); font-weight: 600; }
-  @media (max-width: 900px) { .uc-page .about-founder { grid-template-columns: 1fr; gap: 32px; } }
+  .uc-page .about-flip { grid-template-columns: minmax(0,1.3fr) minmax(0,.7fr); }
+  @media (max-width: 900px) { .uc-page .about-founder { grid-template-columns: 1fr; gap: 32px; } .uc-page .about-flip > div:last-child { order: -1; max-width: 420px; } }
 </style>
 <script type="application/ld+json">
 {
@@ -179,8 +180,27 @@
   </div>
 </section>
 
+<section id="about-manufacturer">
+  <div class="section-num"><span>/03</span> &nbsp;&nbsp; MANUFACTURER</div>
+  <div class="container">
+    <div class="about-founder about-flip">
+      <div class="reveal">
+        <div class="label label-with-line">From the manufacturer</div>
+        <p class="about-quote">&ldquo;Sun2Fold is an engineering company. We focus on building a system that works and lasts. Saphira Systems takes it to the operations that need it most &mdash; remote sites that still run on diesel. Patrick knows the solar industry and its international markets, and we stand behind every project Saphira delivers.&rdquo;</p>
+        <p class="about-name"><strong>Hubert Loick</strong> &middot; Sun2Fold &middot; Chairman of the Executive Board, Loick AG</p>
+      </div>
+      <div class="reveal d1">
+        <picture>
+          <source srcset="/hubert-loick.webp" type="image/webp">
+          <img src="/hubert-loick.jpg" alt="Hubert Loick next to a Sun2Fold solar field between crop fields" width="1200" height="1500" loading="lazy" decoding="async">
+        </picture>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="shift">
-  <div class="section-num"><span>/03</span> &nbsp;&nbsp; HOW WE WORK</div>
+  <div class="section-num"><span>/04</span> &nbsp;&nbsp; HOW WE WORK</div>
   <div class="container">
     <div class="shift-header reveal">
       <div class="label label-with-line">Three roles, one project</div>
