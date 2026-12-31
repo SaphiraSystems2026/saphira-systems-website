@@ -7,7 +7,7 @@ Key facts about Saphira Core:
 - 134 kWp nominal capacity, 200 bifacial modules, one 20 ft High Cube container
 - First setup at a new site: about 8 hours with a crew of four, no concrete foundation, no crane for the installation itself
 - At the same site the field extends or retracts in about 25 minutes, automatically above the wind threshold
-- Extended field about 130 x 6.1 m; site area about 130 x 8 m
+- Extended field about 130 m long; site area about 130 x 8 m
 - Wind: 89 km/h is the worst case for the extended field at its least favourable orientation, not a product maximum; typically 110-120 km/h after a site-specific assessment
 - Battery: not inside the container and not in the standard scope; supplied by a local partner or integrated with the battery already on site
 - Works alongside existing diesel gensets; it does not replace them, they run fewer hours
