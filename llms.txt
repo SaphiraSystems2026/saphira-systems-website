@@ -1,0 +1,35 @@
+# Saphira Systems
+
+> Saphira Systems GmbH (Elixhausen near Salzburg, Austria) develops markets and projects for Saphira Core, a mobile solar power plant: 134 kWp in one 20 ft High Cube container, powered by Sun2Fold technology. Sun2Fold manufactures the system, developed in close partnership with Saphira. Customers contract with Saphira Systems or a local partner, never with the manufacturer directly.
+
+Key facts about Saphira Core:
+
+- 134 kWp nominal capacity, 200 bifacial modules, one 20 ft High Cube container
+- First setup at a new site: about 8 hours with a crew of four, no concrete foundation, no crane for the installation itself
+- At the same site the field extends or retracts in about 25 minutes, automatically above the wind threshold
+- Extended field about 130 x 6.1 m; site area about 130 x 8 m
+- Wind: 89 km/h is the worst case for the extended field at its least favourable orientation, not a product maximum; typically 110-120 km/h after a site-specific assessment
+- Battery: not inside the container and not in the standard scope; supplied by a local partner or integrated with the battery already on site
+- Works alongside existing diesel gensets; it does not replace them, they run fewer hours
+- TÜV Süd tested, CE-marked; standard lead time about three months
+- Fuel and cost effects depend on the site and are assessed per site, not stated as a general figure
+
+## Pages
+
+- [Saphira Core](https://saphira-systems.at/saphira-core): specification, hybrid operation, comparison with gensets and fixed solar
+- [Use cases](https://saphira-systems.at/use-cases): overview of where a relocatable solar plant fits
+- [Mining and exploration](https://saphira-systems.at/off-grid-power-mining-sites)
+- [Construction sites](https://saphira-systems.at/temporary-solar-power-construction-sites)
+- [Agriculture and irrigation](https://saphira-systems.at/solar-power-agriculture-irrigation)
+- [Remote communities and islands](https://saphira-systems.at/solar-power-remote-communities-islands)
+- [Hurricane and typhoon regions](https://saphira-systems.at/solar-power-hurricane-typhoon-regions)
+- [Defence and critical sites](https://saphira-systems.at/mobile-solar-power-defence)
+- [What is a mobile solar power plant?](https://saphira-systems.at/mobile-solar-power-plant)
+- [Alternatives to diesel generators at remote sites](https://saphira-systems.at/diesel-generator-alternatives-remote-sites)
+- [Partners](https://saphira-systems.at/partners): roles of Sun2Fold, Saphira Systems and local partners
+- [About](https://saphira-systems.at/about)
+
+## Contact
+
+- info@saphira-systems.at, +43 660 444 4836
+- Site assessment request: https://saphira-systems.at/#contact

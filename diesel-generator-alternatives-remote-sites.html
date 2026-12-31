@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alternatives to Diesel Generators at Remote Sites — Solar, Battery, Hybrid | Saphira Systems</title>
+<meta name="description" content="How remote sites reduce generator running hours: fixed solar, mobile solar, batteries and hybrid systems compared, and why the generator usually stays — running fewer hours." />
+<meta name="author" content="Saphira Systems" />
+<meta name="theme-color" content="#17191E" />
+<link rel="canonical" href="https://saphira-systems.at/diesel-generator-alternatives-remote-sites" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Saphira Systems" />
+<meta property="og:title" content="Alternatives to Diesel Generators at Remote Sites — Solar, Battery, Hybrid | Saphira Systems" />
+<meta property="og:description" content="How remote sites reduce generator running hours: fixed solar, mobile solar, batteries and hybrid systems compared, and why the generator usually stays — running fewer hours." />
+<meta property="og:url" content="https://saphira-systems.at/diesel-generator-alternatives-remote-sites" />
+<meta property="og:image" content="https://saphira-systems.at/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://saphira-systems.at/og-image.jpg" />
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 7 102 28'%3E%3Cpolyline points='7.4,32.3 11.7,10.1 17.2,32.3 39.4,26.2 61.5,32.3 67.5,30.7' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='67.5,30.7 83.4,26.2' fill='none' stroke='%23F2C63D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='83.4,26.2 105.5,32.3' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+<link rel="stylesheet" href="/assets/fonts/inter.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  /* Sub-page rhythm only: the home page's full-viewport sections are too tall
+     for a page of this length. No new components. */
+  .uc-page section { min-height: 0; }
+  .uc-page #uc-hybrid { padding: 140px 48px; }
+  @media (max-width: 900px) { .uc-page #uc-hybrid { padding: 100px 20px; } }
+  .uc-page #uc-hero { padding-top: 160px; padding-bottom: 100px; }
+  .uc-page #uc-hero h1 {
+    font-size: clamp(40px, 6.4vw, 92px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    margin-top: 24px;
+    max-width: 14ch;
+  }
+  .uc-page #uc-hero h1 .accent { color: var(--accent); }
+  .uc-page .uc-lede { margin-top: 32px; font-size: 18px; }
+  .uc-page .uc-stage { margin-top: 72px; }
+  .uc-page .uc-caption { margin-top: 20px; font-size: 14px; max-width: 80ch; }
+  .uc-page .uc-caption strong { color: var(--text); font-weight: 600; }
+  .uc-page .capability-grid { margin-top: 0; }
+  .uc-page .shift-statement { margin-top: 56px; }
+  .uc-page .energy-flow { margin-top: 0; }
+  .uc-page .app-card { min-height: 0; }
+  .uc-page .spec-bar { position: relative; border: 1px solid var(--line); border-top: 1px solid rgba(242, 198, 61, 0.18); }
+  .uc-page .pv-compare { margin-top: 64px; }
+  .uc-page .pvc-col.trad { color: var(--text); }
+  .uc-page #cta { min-height: 0; }
+  .uc-page #cta .nav-cta { display: inline-block; margin-top: 40px; text-decoration: none; }
+  .uc-page .uc-ref { margin-top: 56px; font-size: 13px; color: var(--text-faint); }
+  @media (max-width: 900px) {
+    .uc-page #uc-hero { padding-top: 120px; padding-bottom: 72px; }
+    .uc-page .app-card.uc-lead { grid-column: auto; }
+    .uc-page .apps-grid { grid-template-columns: 1fr; }
+    .uc-page .capability-grid { grid-template-columns: 1fr; }
+  }
+  .uc-page .uc-visual { margin-top: 72px; position: relative; border: 1px solid var(--line); overflow: hidden; }
+  .uc-page .uc-visual img { display: block; width: 100%; height: auto; }
+  .uc-page #map-section { min-height: 0; }
+  .uc-page .uc-hero-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 56px; align-items: center; margin-top: 8px; }
+  .uc-page .uc-hero-grid .uc-lede, .uc-page .uc-hero-grid .uc-visual { margin-top: 0; }
+  .uc-page .uc-hero-grid + .spec-bar { margin-top: 56px; }
+  .uc-page .uc-hero-text .uc-lede { margin-top: 28px; }
+  .uc-page .uc-hero-text h1 { font-size: clamp(40px, 5vw, 76px); }
+  @media (max-width: 900px) { .uc-page .uc-hero-grid { grid-template-columns: 1fr; gap: 32px; } }
+  .uc-page .pvc-row.c4 { grid-template-columns: minmax(0,.9fr) repeat(3, minmax(0,1fr)); }
+  .uc-page .pvc-row.c4 .pvc-col { padding: 20px 24px; }
+  .uc-page .pvc-row.c4 .pvc-col.crit { color: var(--text-dim); font-size: 13px; border-right: 1px solid var(--line); }
+  .uc-page .pvc-row.c4 .pvc-col.trad { color: var(--text-faint); }
+  .uc-page .pvc-row.pvc-head.c4 .pvc-col.crit { color: var(--text-faint); }
+  .uc-page .pvc-note { margin-top: 28px; font-size: 16px; max-width: 70ch; }
+  @media (max-width: 700px) {
+    .uc-page .pvc-row.c4 { grid-template-columns: 1fr; padding: 8px 0; }
+    .uc-page .pvc-row.pvc-head.c4 { display: none; }
+    .uc-page .pvc-row.c4 .pvc-col, .uc-page .pvc-row.c4 .pvc-col.crit { border-right: 0; padding: 6px 20px; }
+    .uc-page .pvc-row.c4 .pvc-col.crit { color: var(--text); font-weight: 600; font-size: 14px; padding-top: 12px; }
+    .uc-page .pvc-row.c4 .pvc-col[data-l]::before { content: attr(data-l); display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 2px; }
+  }
+</style>
+<style>
+  .uc-page .uc-prose { max-width: 72ch; }
+  .uc-page .uc-prose p { margin-top: 18px; }
+  .uc-page .uc-prose h3 { margin-top: 40px; font-size: 22px; font-weight: 600; color: var(--text); }
+  .uc-page .uc-prose ul { margin: 16px 0 0 1.1em; color: var(--text-dim); line-height: 1.7; }
+  .uc-page .uc-prose a, .uc-page .uc-link { color: var(--accent); }
+  .uc-page .hub-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 56px; }
+  .uc-page .hub-card { background: var(--bg, #17191E); padding: 32px 28px; text-decoration: none; color: inherit; display: block; transition: background .2s; }
+  .uc-page a.hub-card:hover { background: rgba(242,198,61,0.05); }
+  .uc-page .hub-card h3 { font-size: 20px; font-weight: 600; color: var(--text); }
+  .uc-page .hub-card p { margin-top: 12px; font-size: 15px; color: var(--text-dim); line-height: 1.6; }
+  .uc-page .hub-card .hub-more { display: inline-block; margin-top: 18px; font-size: 13px; color: var(--accent); letter-spacing: .04em; }
+  .uc-page .uc-section { padding: 120px 48px; }
+  @media (max-width: 900px) { .uc-page .hub-grid { grid-template-columns: 1fr; } .uc-page .uc-section { padding: 88px 20px; } }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Saphira Systems",
+   "item": "https://saphira-systems.at/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Alternatives to diesel generators",
+   "item": "https://saphira-systems.at/diesel-generator-alternatives-remote-sites"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "@id": "https://saphira-systems.at/diesel-generator-alternatives-remote-sites#page",
+ "url": "https://saphira-systems.at/diesel-generator-alternatives-remote-sites",
+ "name": "Alternatives to diesel generators at remote sites.",
+ "description": "How remote sites reduce generator running hours: fixed solar, mobile solar, batteries and hybrid systems compared, and why the generator usually stays — running fewer hours.",
+ "inLanguage": "en",
+ "isPartOf": {
+  "@id": "https://saphira-systems.at/#website"
+ },
+ "publisher": {
+  "@id": "https://saphira-systems.at/#organization"
+ },
+ "about": {
+  "@id": "https://saphira-systems.at/saphira-core#product"
+ },
+ "headline": "Alternatives to diesel generators at remote sites.",
+ "author": {
+  "@id": "https://saphira-systems.at/#organization"
+ },
+ "datePublished": "2027-01-15",
+ "dateModified": "2027-01-15",
+ "mainEntityOfPage": "https://saphira-systems.at/diesel-generator-alternatives-remote-sites"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can solar replace a diesel generator completely?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "At most remote sites, not on its own. Solar with a sufficiently sized battery can cover a large share of the load; the genset usually stays for long periods without sun and for peaks."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much fuel can a hybrid system save?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "That depends on the load profile, the solar resource, the battery size and how the genset is operated. It should be calculated for the specific site rather than taken from a general figure."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where does a mobile solar plant make more sense than a fixed one?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Where the site operates for a defined period, is leased, or changes location — exploration, construction, seasonal agriculture, relief camps and rental fleets."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body class="uc-page">
+
+<div class="mouse-light" id="mouse-light"></div>
+
+<nav id="nav">
+  <a href="/" class="nav-logo" aria-label="Saphira Systems — Home">
+    <svg class="nav-mark" viewBox="5 7 102 28" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <polyline points="7.4,32.3 11.7,10.1 17.2,32.3 39.4,26.2 61.5,32.3 67.5,30.7"
+        fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="67.5,30.7 83.4,26.2"
+        fill="none" stroke="#F2C63D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="83.4,26.2 105.5,32.3"
+        fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="nav-name">SAPHIRA<span class="systems">SYSTEMS</span><span class="dot">.</span></div>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="/saphira-core">Saphira Core</a></li>
+    <li><a href="/use-cases">Use cases</a></li>
+    <li><a href="/partners">Partners</a></li>
+    <li><a href="/about">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <a class="nav-cta" href="/#contact">Request a site assessment</a>
+    <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main>
+<section id="uc-hero">
+  <div class="section-num"><span>/01</span> &nbsp;&nbsp; GUIDE</div>
+  <div class="container">
+    <div class="label label-with-line reveal in">Guide</div>
+    <h1 class="reveal in d1">Alternatives to diesel generators <span class="accent">at remote sites.</span></h1>
+    <p class="body-text uc-lede reveal in d2">Most remote sites cannot simply switch the generator off. The practical question is how to make it run fewer hours &mdash; and which combination of solar, battery and genset fits a site that may only exist for a few years.</p>
+    <p class="reveal in d2" style="margin-top:32px"><a class="nav-cta" href="/#contact" style="text-decoration:none;display:inline-block">Request a site assessment</a></p>
+  </div>
+</section>
+<section id="s2" class="uc-section">
+  <div class="section-num"><span>/02</span> &nbsp;&nbsp; THE OPTIONS</div>
+  <div class="container">
+    <div class="shift-header reveal">
+      <div class="label label-with-line">The options</div>
+      <h2>Four ways to <span class="accent">run the genset less.</span></h2>
+    </div>
+    <div class="uc-prose body-text reveal d1">
+      <h3>1. A fixed solar array</h3>
+      <p>The lowest cost per kWp when the site stays for decades. It needs planning, foundations and time to build, and it stays where it was built when the operation moves.</p>
+      <h3>2. A mobile solar power plant</h3>
+      <p>Solar generation that is set up in hours and relocated with the operation &mdash; for camps, construction sites, seasonal agriculture and short-life mines. <a href="/mobile-solar-power-plant">What is a mobile solar power plant?</a></p>
+      <h3>3. A battery</h3>
+      <p>A battery shifts solar surplus into the evening and covers load peaks, so the genset does not have to start for short demands. It does not generate energy itself.</p>
+      <h3>4. A hybrid system</h3>
+      <p>Solar, battery and genset under one control system. Solar carries the daytime load, the battery covers peaks and the evening, and the genset runs only for the hours the other two cannot cover. This is how most remote sites reduce fuel without risking supply.</p>
+      <h3>How to choose</h3>
+      <p>Three things decide it: how long the site will operate at its location, the load profile over day and night, and the space available. A short horizon or a site that moves favours a relocatable plant; a long horizon at one place favours a fixed array. In both cases the generator usually stays &mdash; it simply runs fewer hours.</p>
+    </div>
+  </div>
+</section>
+<section id="uc-hybrid">
+  <div class="section-num"><span>/03</span> &nbsp;&nbsp; HYBRID OPERATION</div>
+  <div class="container">
+
+    <div class="energy-flow hy-wrap reveal" id="energy-flow">
+      <div class="ef-head">
+        <div class="ef-tag">Hybrid operation &nbsp;·&nbsp; Saphira Core, battery and genset</div>
+        <h3 class="ef-title">How a hybrid system <span class="accent">shares the day.</span></h3>
+        <p class="ef-sub">Saphira Core works alongside an external battery and the diesel genset already on site. Saphira Core carries the daytime load, the battery shifts surplus into the evening and night, and the genset covers only what sun and battery cannot. The battery sits outside the container, AC- or DC-coupled per project, and is not part of the standard scope &mdash; a local partner can supply it, or Saphira Core integrates with the platform already in use on site.</p>
+        <div class="ef-capabilities" aria-label="Hybrid capabilities">
+          <span class="ef-cap">BESS-ready</span>
+          <span class="ef-cap">Parallel diesel</span>
+          <span class="ef-cap">Microgrid integration</span>
+          <span class="ef-cap">Modular &amp; scalable</span>
+        </div>
+      </div>
+
+      <div class="hy" data-hy data-presets="off-grid,drilling-camp,pump-station" data-preset="off-grid" data-grid="0" data-sun="night">
+        <div class="hy-head">
+          <div class="hy-title">
+            <svg class="hy-mark" viewBox="5 7 102 28" aria-hidden="true"><polyline points="7.4,32.3 11.7,10.1 17.2,32.3 39.4,26.2 61.5,32.3 67.5,30.7"/><polyline class="hy-mark-accent" points="67.5,30.7 83.4,26.2"/><polyline points="83.4,26.2 105.5,32.3"/></svg>
+            <span>Day cycle</span>
+          </div>
+          <div class="hy-clock">
+            <span class="hy-daynight" data-hy-daynight>Night</span>
+            <span class="hy-time" data-hy-time>05:00</span>
+            <button class="hy-play" type="button" data-hy-play aria-pressed="true" aria-label="Auto-play the day cycle">
+              <span class="hy-play-ico" aria-hidden="true"></span><span data-hy-play-label>Pause</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hy-presets" role="group" aria-label="Site type">
+          <span class="hy-presets-label">Site type</span>
+          <button class="hy-chip" type="button" data-preset="off-grid" aria-pressed="true">Off-grid site</button>
+          <button class="hy-chip" type="button" data-preset="grid" aria-pressed="false">Grid-connected site</button>
+        </div>
+        <p class="hy-desc" data-hy-desc></p>
+
+        <div class="hy-grid">
+          <div class="hy-node hy-n-core" data-node="core" data-state="off">
+            <div class="hy-node-top">
+              <svg class="hy-glyph" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="14" width="10" height="9"/><path d="M13 21 L17 17 L21 21 L25 17 L29 21"/><path d="M13 23 H29"/><circle cx="24" cy="8" r="2.6"/></svg>
+              <div><div class="hy-node-name">Saphira Core</div><div class="hy-node-meta">Solar generation</div></div>
+            </div>
+            <div class="hy-node-status" data-status>No sun. Field idle.</div>
+            <div class="hy-meter" aria-hidden="true"><span data-meter></span></div>
+          </div>
+          <div class="hy-lane hy-l-core" data-lane="core" data-level="0" aria-hidden="true"></div>
+
+          <div class="hy-node hy-n-batt" data-node="batt" data-state="off">
+            <div class="hy-node-top">
+              <svg class="hy-glyph" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="10" width="21" height="13" rx="1.5"/><path d="M25 14 H28 V19 H25"/><path d="M10 16.5 H15 M12.5 14 V19"/></svg>
+              <div><div class="hy-node-name">Battery</div><div class="hy-node-meta">External &middot; selected per project</div></div>
+            </div>
+            <div class="hy-node-status" data-status>At reserve level. Waiting for sun.</div>
+            <div class="hy-cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="hy-lane hy-l-batt" data-lane="batt" data-level="0" aria-hidden="true"></div>
+
+          <div class="hy-node hy-n-gen" data-node="gen" data-state="off">
+            <div class="hy-node-top">
+              <svg class="hy-glyph" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="12" width="22" height="12" rx="1"/><circle cx="12" cy="18" r="3.2"/><path d="M19 15.5 H23 M19 18 H23 M19 20.5 H23"/><path d="M22 12 V7 H26"/></svg>
+              <div><div class="hy-node-name">Diesel genset</div><div class="hy-node-meta">Existing on site</div></div>
+            </div>
+            <div class="hy-node-status" data-status>Running. Carrying the load.</div>
+            <div class="hy-meter" aria-hidden="true"><span data-meter></span></div>
+          </div>
+          <div class="hy-lane hy-l-gen" data-lane="gen" data-level="0" aria-hidden="true"></div>
+
+          <div class="hy-node hy-n-grid" data-node="grid" data-state="off">
+            <div class="hy-node-top">
+              <svg class="hy-glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 27 L14 6 H18 L21 27"/><path d="M8 11 H24 M10 16 H22"/><path d="M12.4 21 L20.3 16 M19.6 21 L11.7 16"/></svg>
+              <div><div class="hy-node-name">Grid</div><div class="hy-node-meta">Utility connection</div></div>
+            </div>
+            <div class="hy-node-status" data-status>Connected. No exchange.</div>
+            <div class="hy-meter" aria-hidden="true"><span data-meter></span></div>
+          </div>
+          <div class="hy-lane hy-l-grid" data-lane="grid" data-level="0" aria-hidden="true"></div>
+
+          <div class="hy-bus hy-bus-a" data-bus="a" aria-hidden="true"></div>
+          <div class="hy-bus hy-bus-b" data-bus="b" aria-hidden="true"></div>
+          <div class="hy-bus hy-bus-c" data-bus="c" aria-hidden="true"></div>
+          <div class="hy-bus hy-bus-g" data-bus="g" aria-hidden="true"></div>
+          <div class="hy-bus hy-bus-d" data-bus="d" aria-hidden="true"></div>
+
+          <div class="hy-lane hy-l-load" data-lane="load" data-level="0" aria-hidden="true"></div>
+          <div class="hy-node hy-n-load" data-node="load" data-state="on">
+            <div class="hy-node-top">
+              <svg class="hy-glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25 V13 L16 6 L27 13 V25 Z"/><path d="M13 25 V18 H19 V25"/></svg>
+              <div><div class="hy-node-name">Site load</div><div class="hy-node-meta">What the site draws</div></div>
+            </div>
+            <div class="hy-node-status" data-status>Constant demand, day and night.</div>
+            <div class="hy-meter" aria-hidden="true"><span data-meter></span></div>
+            <div class="hy-mix-label">Supplied by</div>
+            <div class="hy-mix" aria-hidden="true"><span class="m-core" data-mix="core"></span><span class="m-batt" data-mix="batt"></span><span class="m-gen" data-mix="gen"></span><span class="m-grid" data-mix="grid"></span></div>
+          </div>
+        </div>
+
+        <div class="hy-say">
+          <span class="hy-say-dot" aria-hidden="true"></span>
+          <p data-hy-say aria-live="off">No sun. Battery at reserve. The genset carries the load.</p>
+        </div>
+
+        <div class="hy-timeline">
+          <div class="hy-band" aria-hidden="true">
+            <span class="hy-band-l">Night</span><span class="hy-band-c">Daylight</span><span class="hy-band-r">Night</span>
+            <i class="hy-sun" data-hy-sun></i>
+          </div>
+          <div class="hy-chart">
+            <svg viewBox="0 0 96 100" preserveAspectRatio="none" role="img" aria-label="Which source carries the site load over 24 hours, shown as relative shares without values.">
+              <path class="a-gen" data-area="gen"/>
+              <path class="a-imp" data-area="imp"/>
+              <path class="a-batt" data-area="batt"/>
+              <path class="a-core" data-area="core"/>
+              <path class="a-chg" data-area="chg"/>
+              <path class="a-exp" data-area="exp"/>
+              <path class="a-load" data-area="load"/>
+            </svg>
+            <div class="hy-outage" data-hy-outage aria-hidden="true" hidden><span>Outage</span></div>
+            <div class="hy-playhead" data-hy-playhead aria-hidden="true"></div>
+            <input class="hy-range" data-hy-range type="range" min="0" max="96" step="1" value="20" aria-label="Time of day">
+          </div>
+          <div class="hy-axis" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+          <div class="hy-legend">
+            <span><i class="k-core"></i>Saphira Core</span>
+            <span><i class="k-batt"></i>Battery</span>
+            <span><i class="k-gen"></i>Diesel genset</span>
+            <span class="hy-grid-only"><i class="k-imp"></i>Grid import</span>
+            <span><i class="k-chg"></i>Surplus into battery</span>
+            <span class="hy-grid-only"><i class="k-exp"></i>Surplus to grid</span>
+            <span><i class="k-load"></i>Site load</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="ef-disclaimer">Illustrative operating pattern. Actual shares depend on load profile, solar resource, battery size and genset configuration. The battery sits outside the container and is selected per project.</p>
+    </div>
+  </div>
+</section>
+<section id="faq">
+  <div class="section-num"><span>/04</span> &nbsp;&nbsp; FAQ</div>
+  <div class="container">
+    <div class="faq-header reveal">
+      <div class="label label-with-line">Alternatives to diesel generators</div>
+      <h2>Questions we <span class="accent">are asked.</span></h2>
+    </div>
+    <div class="faq-grid">
+      <aside class="faq-aside reveal">
+        <div class="label label-with-line">Still missing something?</div>
+        <h3>Every site answers these differently.</h3>
+        <p>Tell us the location, how the site is powered today and how long you will operate there. We come back with an assessment for that site.</p>
+        <a href="/#contact" class="faq-aside-cta">Request a site assessment <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 4l5 4-5 4"/></svg></a>
+      </aside>
+      <div class="faq-list reveal d1">
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q-num">01 /</span>
+            <span class="faq-q-text">Can solar replace a diesel generator completely?</span>
+            <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>At most remote sites, not on its own. Solar with a sufficiently sized battery can cover a large share of the load; the genset usually stays for long periods without sun and for peaks.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q-num">02 /</span>
+            <span class="faq-q-text">How much fuel can a hybrid system save?</span>
+            <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>That depends on the load profile, the solar resource, the battery size and how the genset is operated. It should be calculated for the specific site rather than taken from a general figure.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q-num">03 /</span>
+            <span class="faq-q-text">Where does a mobile solar plant make more sense than a fixed one?</span>
+            <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>Where the site operates for a defined period, is leased, or changes location &mdash; exploration, construction, seasonal agriculture, relief camps and rental fleets.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="cta">
+  <div class="container">
+    <div class="section-num"><span>/05</span> &nbsp;&nbsp; SITE ASSESSMENT</div>
+    <div class="cta-pretitle reveal">&mdash; The next step</div>
+    <h2 class="reveal d1">
+      <span class="l">Tell us about</span>
+      <span class="a">your site<span class="dot">.</span></span>
+    </h2>
+    <p class="cta-sub reveal d2">Location, how the site is powered today and how long you will operate there are enough to start. We come back with an assessment &mdash; and we say so if Saphira Core does not fit.</p>
+    <a class="nav-cta reveal d3" href="/#contact">Request a site assessment</a>
+    <div class="cta-contact reveal d3">
+      <span class="name">Patrick Pfeiffer</span><span class="role">&mdash; Founder &amp; Managing Director, Saphira Systems</span>
+      <div class="details">
+        <a href="tel:+436604444836">+43 660 444 4836</a> &nbsp;&middot;&nbsp;
+        <a href="mailto:info@saphira-systems.at">info@saphira-systems.at</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="/" class="nav-logo" aria-label="Saphira Systems — Home">
+        <svg class="nav-mark" viewBox="5 7 102 28" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <polyline points="7.4,32.3 11.7,10.1 17.2,32.3 39.4,26.2 61.5,32.3 67.5,30.7"
+            fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="67.5,30.7 83.4,26.2"
+            fill="none" stroke="#F2C63D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="83.4,26.2 105.5,32.3"
+            fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="nav-name">SAPHIRA<span class="systems">SYSTEMS</span><span class="dot">.</span></div>
+      </a>
+      <p>Saphira Core: a mobile solar power plant &mdash; 134&nbsp;kWp in one 20&nbsp;ft container, powered by Sun2Fold technology. Saphira Systems GmbH, Elixhausen near Salzburg, Austria.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Product</h5>
+      <a href="/saphira-core">Saphira Core</a>
+      <a href="/#deployment">How it works</a>
+      <a href="/mobile-solar-power-plant">What is a mobile solar power plant?</a>
+      <a href="/diesel-generator-alternatives-remote-sites">Alternatives to diesel generators</a>
+    </div>
+    <div class="footer-col">
+      <h5>Use cases</h5>
+      <a href="/off-grid-power-mining-sites">Mining &amp; exploration</a>
+      <a href="/temporary-solar-power-construction-sites">Construction</a>
+      <a href="/solar-power-agriculture-irrigation">Agriculture</a>
+      <a href="/solar-power-remote-communities-islands">Communities &amp; islands</a>
+      <a href="/solar-power-hurricane-typhoon-regions">Hurricane &amp; typhoon regions</a>
+      <a href="/mobile-solar-power-defence">Defence &amp; critical sites</a>
+      <a href="/use-cases">All use cases</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="/about">About</a>
+      <a href="/partners">Partners</a>
+      <a href="/#contact">Site assessment</a>
+      <a href="tel:+436604444836">+43 660 444 4836</a>
+      <a href="mailto:info@saphira-systems.at">info@saphira-systems.at</a>
+      <a href="https://www.linkedin.com/company/saphira-systems" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Saphira Systems. All rights reserved.</span>
+    <span class="footer-legal">
+      <a href="/saphira-systems_privacy.html">Privacy</a>
+      <span class="legal-sep" aria-hidden="true">·</span>
+      <a href="/saphira-systems_imprint.html">Imprint</a>
+      <span class="legal-sep" aria-hidden="true">·</span>
+      <a href="/#cookie-settings">Cookie settings</a>
+    </span>
+    <span>Power. Deployed. Anywhere.</span>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script src="/assets/nav.js" defer></script>
+</body>
+</html>

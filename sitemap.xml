@@ -1,28 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://saphira-systems.at/</loc>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://saphira-systems.at/saphira-core</loc>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://saphira-systems.at/saphira-systems_imprint.html</loc>
-    <priority>0.3</priority>
-  </url>
-
-  <url>
-    <loc>https://saphira-systems.at/saphira-systems_privacy.html</loc>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://saphira-systems.at/about</loc>
-  </url>
-  <url>
-    <loc>https://saphira-systems.at/off-grid-power-mining-sites</loc>
-  </url>
+  <url><loc>https://saphira-systems.at/</loc><lastmod>2027-01-15</lastmod></url>
+  <url><loc>https://saphira-systems.at/saphira-core</loc><lastmod>2027-01-15</lastmod></url>
+  <url><loc>https://saphira-systems.at/use-cases</loc><lastmod>2027-01-15</lastmod></url>
+  <url><loc>https://saphira-systems.at/off-grid-power-mining-sites</loc><lastmod>2027-01-15</lastmod></url>
+  <url><loc>https://saphira-systems.at/temporary-solar-power-construction-sites</loc><lastmod>2027-01-15</lastmod></url>
+  <url><loc>https://saphira-systems.at/solar-power-agriculture-irrigation</loc><lastmod>2027-01-15</lastmod></url>
+  <url><loc>https://saphira-systems.at/solar-power-remote-communities-islands</loc><lastmod>2027-01-15</lastmod></url>
+  <url><loc>https://saphira-systems.at/solar-power-hurricane-typhoon-regions</loc><lastmod>2027-01-15</lastmod></url>
+  <url><loc>https://saphira-systems.at/mobile-solar-power-defence</loc><lastmod>2027-01-15</lastmod></url>
+  <url><loc>https://saphira-systems.at/mobile-solar-power-plant</loc><lastmod>2027-01-15</lastmod></url>
+  <url><loc>https://saphira-systems.at/diesel-generator-alternatives-remote-sites</loc><lastmod>2027-01-15</lastmod></url>
+  <url><loc>https://saphira-systems.at/partners</loc><lastmod>2027-01-15</lastmod></url>
+  <url><loc>https://saphira-systems.at/about</loc><lastmod>2027-01-15</lastmod></url>
+  <url><loc>https://saphira-systems.at/saphira-systems_imprint.html</loc><lastmod>2027-01-15</lastmod></url>
+  <url><loc>https://saphira-systems.at/saphira-systems_privacy.html</loc><lastmod>2027-01-15</lastmod></url>
 </urlset>
